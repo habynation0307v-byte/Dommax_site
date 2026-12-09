@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOMMAX.SITE - Chat na Wazungu Ulipwe Tanzania</title>
+<style>
+:root{--navy:#10182d;--blue:#087df2;--green:#08ad79;--pale:#eef3fa;--ink:#26334b}
+*{box-sizing:border-box}body{margin:0;background:var(--pale);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+.top{position:sticky;top:0;z-index:5;background:#fff;padding:8px 18px 0;box-shadow:0 2px 12px #10204412}
+.browser{height:51px;border:2px solid #70a8ff;border-radius:13px;display:flex;align-items:center;padding:0 16px;gap:12px;color:#68717e;font-size:14px;white-space:nowrap;overflow:hidden}
+.shield{color:#08b45f;font-size:20px}.reload{margin-left:auto;font-size:23px}
+.brandrow{height:67px;display:flex;align-items:center;gap:14px}
+.logo{width:54px;height:54px;border-radius:50%;background:white;box-shadow:0 4px 14px #8eb6df55;display:grid;place-items:center;color:#087df2;font-size:27px}
+.brand{font-size:25px;font-weight:800;color:#0865d9}.live{display:inline-block;background:#dff9ef;color:#087e5d;border:1px solid #20c99a;border-radius:18px;padding:4px 11px;font-size:12px;font-weight:bold;margin-top:3px}
+.menubtn{margin-left:auto;border:0;background:white;border-radius:16px;width:50px;height:50px;box-shadow:0 2px 10px #0002;font-size:23px}
+.notice{text-align:center;background:#fff;padding:14px 8px 16px;font-size:13px;font-weight:bold}
+.date{display:inline-block;border:1px solid #19c998;color:#087e5d;background:#effff9;border-radius:18px;padding:5px 14px;margin-bottom:6px}
+.gold{color:#bd7600;font-size:14px;margin-top:4px}
+.wrap{max-width:590px;margin:auto;padding:14px 12px 28px}
+.balance{display:flex;gap:14px;background:#fff;padding:18px 14px}
+.balbox,.withdraw{flex:1;border-radius:20px;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold}
+.balbox{background:linear-gradient(120deg,#0b102a,#171d39);border:2px solid #087df2;color:white;box-shadow:0 6px 15px #0781ff44;font-size:15px}
+.balbox small{font-size:10px;color:#9acfff;letter-spacing:1px;margin-bottom:6px}
+.withdraw{background:linear-gradient(100deg,#08b879,#079b73);color:white;border:2px solid #42dba9;box-shadow:0 7px 16px #00a96b44}
+.bar{margin:12px 0;background:linear-gradient(100deg,#111a31,#1b2740);border:2px solid #087df2;border-radius:17px;padding:13px 16px;color:white;font-weight:bold;font-size:14px;display:flex;justify-content:space-between}
+.banner{border:2px solid #ffb900;border-radius:20px;background:linear-gradient(110deg,#191e5a,#24265f);color:white;text-align:center;padding:16px 14px;margin:12px 0;font-size:13px;line-height:1.45;box-shadow:0 4px 15px #ffbe2840}
+.banner strong{color:#ffd21b;font-size:14px;display:block;margin-bottom:5px}
+.join{border:2px dashed #ffbd00;border-radius:22px;background:linear-gradient(110deg,#171c59,#26245f);color:white;text-align:center;padding:18px 12px;margin:13px 0 25px;font-size:13px;line-height:1.45}
+.join strong{color:#ffd21b;font-size:16px;display:block;margin-bottom:5px}
+button{cursor:pointer;font-family:inherit}
+.greenbtn{border:0;border-radius:15px;background:linear-gradient(90deg,#08b97f,#079c73);color:white;padding:12px 23px;font-weight:bold;box-shadow:0 5px 12px #00a96b35}
+.join .greenbtn{margin-top:12px}
+.profile{background:#fff;border-radius:24px;border-top:5px solid #078fd4;box-shadow:0 5px 16px #7a9ebc30;padding:16px 18px 18px;margin:14px 0;position:relative}
+.tick{position:absolute;right:4px;top:0;background:#111a30;color:white;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 5px #0003}
+.person{display:flex;align-items:center;gap:12px}.avatar{width:61px;height:61px;border:3px solid #f2b322;border-radius:50%;object-fit:cover}
+.name{font-weight:bold;color:#122b35}.online{display:inline-block;margin-top:4px;padding:5px 13px;border-radius:16px;background:#d9f9ed;border:1px solid #1bc994;color:#087d5c;font-size:12px;font-weight:bold;box-shadow:0 4px 12px #00bc8050}
+.rating{color:#d99a00;font-size:13px;margin-top:5px}.country{font-size:12px;color:#0875df;font-weight:bold;margin:15px 0 8px}
+.detail{font-size:13px;font-weight:bold;color:#5c6574;margin:7px 0}
+.actions{border-top:1px solid #e7eaf0;margin-top:17px;padding-top:14px;display:flex;align-items:center;justify-content:space-between}
+.chat{border:0;background:#08a878;color:white;border-radius:13px;padding:12px 20px;font-weight:bold;font-size:12px}
+.payout{text-align:center;background:#e92736;color:white;border-radius:20px;padding:7px 16px;font-weight:bold;font-size:13px;box-shadow:0 3px 10px #e9273640}
+.payout small{display:block;color:#68717e;background:transparent;font-size:9px;margin-top:5px}
+.assist{position:fixed;right:18px;bottom:38px;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.assist button{border:0;border-radius:30px;background:#08b975;color:#fff;padding:12px 18px;font-weight:bold;box-shadow:0 4px 14px #00a76b55}
+.assist .wa{width:62px;height:62px;border:2px solid #08b975;background:#fff;color:#08b975;font-size:28px;padding:0}
+.scrim{position:fixed;inset:0;background:#071127b8;backdrop-filter:blur(5px);z-index:10;display:none}
+.drawer{position:absolute;right:0;top:0;height:100%;width:min(46%,360px);min-width:270px;background:linear-gradient(150deg,#111a30,#071126);border-left:3px solid #087df2;padding:16px 14px;color:white}
+.drawerhead{display:flex;align-items:center;border-bottom:1px solid #34405a;padding:0 0 16px;font-weight:bold;font-size:16px}
+.close{margin-left:auto;background:transparent;border:0;color:white;font-size:24px}
+.navbtn{width:100%;text-align:left;margin-top:12px;border:1px solid #303b54;border-radius:15px;background:#1c263d;color:white;padding:14px;font-size:12px;font-weight:bold}
+.navbtn.signup{background:#08aa78;text-align:center;border-color:#1dd49c}
+.modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88%,480px);max-height:84vh;overflow:auto;background:white;border-radius:24px;padding:18px 18px 20px;box-shadow:0 10px 30px #0004;color:#18243d}
+.modal h3{font-size:16px;text-align:center;margin:0 24px 16px;line-height:1.35;color:#111b31}
+.modal .x{position:absolute;right:14px;top:12px;border:0;background:none;color:#7c8491;font-size:22px}
+.step{background:#f8f9fc;border:1px solid #e0e5ed;border-left:5px solid #087df2;border-radius:16px;padding:13px 12px;margin:12px 0;font-size:13px;line-height:1.5}
+.step b{display:block;font-size:14px;margin-bottom:4px}
+.fullbtn{width:100%;margin-top:12px;border:0;border-radius:30px;padding:15px;background:#11192d;color:white;font-weight:bold}
+.regtext{font-size:12px;line-height:1.48;color:#5b6470}.regtext p{margin:9px 0}.regtext b{color:#27354e}
+.regtext .ready{text-align:center;border-top:1px solid #ddd;padding-top:15px;font-weight:bold;color:#1d2a42;margin-top:18px}
+.regtext .greenbtn{width:100%;border-radius:28px;margin-top:0}
+@media(max-width:420px){.brand{font-size:22px}.wrap{padding-left:9px;padding-right:9px}.profile{padding:14px}.drawer{width:54%;min-width:245px}.modal{width:88%;padding:17px 14px}.modal h3{font-size:14px}}
+
+.pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:28px 0 42px}
+.pagination button{border:0;border-radius:18px;background:#66758b;color:white;padding:11px 18px;font-weight:bold;font-size:12px}
+.pagination span{background:#fff;border-radius:16px;padding:11px 20px;font-weight:bold;color:#18243a}
+.payout-board{background:linear-gradient(140deg,#111a30,#202b40);border-radius:22px;padding:18px 16px;margin:0 0 48px;color:white;box-shadow:0 6px 18px #15243a20}
+.payout-board h3{font-size:14px;color:#22b7ee;margin:0 0 10px}
+.demo-note{font-size:9px;letter-spacing:.7px;color:#ffcf62;font-weight:bold;margin:0 0 8px}
+.demo-note.light{color:#6c7b90;text-align:right;margin-top:10px}
+.payout-row{display:flex;align-items:center;gap:7px;background:#273348;border:1px solid #354258;border-radius:12px;padding:9px 10px;margin:7px 0;font-size:10px}
+.payout-row .check{color:#20c981;font-size:12px}.payout-row .who{flex:1;font-weight:bold}
+.payout-row .method{border-radius:10px;padding:3px 7px;background:#d64d32;color:white;font-size:8px;font-weight:bold}
+.payout-row .amount{color:#31d58b;font-weight:bold;min-width:72px;text-align:right}
+.payout-row .ago{color:#9ca9bb;font-size:8px;min-width:48px;text-align:right}
+.testimonials{background:white;border:1px solid #e3e8ef;border-radius:20px;padding:18px;margin-bottom:72px;box-shadow:0 4px 16px #7891aa18}
+.testimonials h3{font-size:14px;color:#202b3e;margin:0 0 4px}
+.test-intro{font-size:11px;color:#87909c;margin:0 0 14px}
+.test-row{border:1px solid #e4e9ef;border-left:4px solid #17b987;border-radius:13px;padding:12px;margin:10px 0;background:#fbfcfe;font-size:11px;color:#5d6878}
+.test-row b{color:#2b3b4c}.test-row em{display:block;margin:7px 0;color:#697486}
+.test-row .money{color:#159b69;font-weight:bold;font-size:10px}
+.test-row .region{float:right;color:#2588c8;background:#eaf6ff;border-radius:10px;padding:3px 7px;font-size:9px}
+.toast-demo{position:fixed;bottom:22px;left:14px;z-index:3;background:#111b30;color:white;border:2px solid #11b978;border-radius:28px;padding:10px 15px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 18px #00ad7440;font-size:10px;max-width:82%}
+.toast-demo>span{width:40px;height:40px;border-radius:50%;background:#10b979;display:grid;place-items:center;font-size:20px}
+.toast-demo small{display:block;color:#aab6c8;font-size:8px;margin-top:3px}
+
+</style></head><body>
+<header class="top">
+ <div class="browser"><span class="shield">🛡️</span><span>DOMMAX.SITE - Chat na Wazungu Ulipwe Tanzania</span><span class="reload">↻</span></div>
+ <div class="brandrow"><div class="logo">●●</div><div><div class="brand">DOMMAX.SITE</div><div class="live">● &nbsp;5,207&nbsp; live</div></div><button class="menubtn" onclick="openMenu()">☰</button></div>
+</header>
+<section class="notice"><div class="date">🟢 &nbsp;Tarehe ya Leo: 9 Desemba 2026</div><div>🌍 Wageni wako tayari kulipia muda wako leo (9 Desemba 2026)</div><div class="gold">Tengeneza kuanzia TZS 50,000 mpaka TZS 100,000 kwa siku</div></section>
+<main class="wrap">
+ <div class="balance"><div class="balbox"><small>▣ CURRENT BALANCE</small>TZS 0</div><button class="withdraw" onclick="openRegister()">♙<br>WITHDRAW</button></div>
+ <button class="bar" style="width:100%" onclick="openRegister()">◴ WITHDRAW HISTORY <span>›</span></button>
+ <div class="banner"><strong>🔥 NJIA SAHIHI YA KUFIKIA MAFANIKIO YAKO!</strong>Kila hatua unayopiga kwenye mtandao huu inakusogeza karibu na malengo yako ya kifedha. Endelea kuchangamka, chati, na utengeze kipato bila kikomo! 🚀</div>
+ <div class="join"><strong>📱 JIUNGE NA DOMMAX.SITE SASA</strong>Soma mwongozo na ujisajili sasa uanze kupokea malipo ya moja kwa moja!<br><button class="greenbtn" onclick="window.location.href='https://moxeraagencies.com/register?ref=Mbikiye'">♟ &nbsp; FUNGUA AKAUNTI HAPA</button></div>
+ <section class="profile"><span class="tick">✓</span><div class="person"><img class="avatar" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABAAD8DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD78JIGayNc8R6foFh9pv5hHn7q92+gpfEGt22gaHPqN0flQbVXu7HgAV85+Idfv9f1F7meYgEnCqeAPQe1c79tXqrDYb4t2+kV/n2R00qcFH2lXb8zsdf+L+pzu0elRJbR5xuOGYj8uK848Q/FW801PtWs+J3skP8AFJc7e+OgxXP+MPEEXg/wPf8AiK5j8xbaM7E/vOeFB9skV8fSW2tfEDxNJf311NcXEzl5ZmclV56AduMcelerHhrDyajVTqS83+SWiFVzR0VeCUV/XV6n23oHxtW6fdpfjSK5KNjBuQ3Pphs5r1jw38ZxPKtvrMQkyceagwR+FfCVl8FLSa2Zor+RLhl+Vl7Gup+E9z4j0Pxbf+B/EM0s6JEZ7aSQklcEA7SexDDjsRXDVyeiqyo0W6culm7fNPQ6I151Ic9RJp/1uj9HrHUrPUbJbqynWaFujKatg5r5o8CeNb7w5qixNIz2shxIh5z7j3r6Lsr6G9s4ruFw0cihlI7isIzq06rw2Ijaa+5ruv60OavRjGKqU3eL/DyZ4/8AFjW5bnW00hTmG2QEj/po3P8A6D/M150keeMVv+LJmuvGOpO/VbqRfwB2j+VZkacdK97hjDp4R4h/FNtt/Oy+5IWPmlJUltFL/g/ieOftFrIvwjhjihYg3yM7DsArgZ/E9PWvMfDNvbaF4YsEuFSGV4lmbe6oMsckZJGTzX0b8RNFfWfA0sKRLKI3Ejxsucgdfy615XbadZPHEk0SShY1CZ6cDAr7LAYSXM60XqeBjKvO1TlsdLoF6G0uS88lx9nUPJGWXIAPrnH61AkkPiP4jeHNasE2rH9paVlkR/kMWArbWOPmK8e9L4Qgt573Ube9iVo5eJFA45//AFV3mmaDpemOn9mWscShSrbRjg4x/wCg18xj6HNmkaL3TT/A+gwk5SwHO1Za/wDAAxENleD617d8Ktdku9El0+dvnt/mQZ/hPH868fli4yBXZfDCd4/FXkqcK8L7vwwaw4rwsaFOni/tRkl8paW++xzYCblz0u6v9xU8UWjW/jHU1kOSbl349Gww/wDQv0rPRR0ArvfiPpDpqiapGv7udBHJ/vr90/iMj8BXBhlRcuwUDqWOAKXCteP1V4V/FTbXybbT+5mmYwalGstpJfetGS+WCpBA/GvDvE9iugeJryyWd5C8rTRluwkYvt+i7sD2Ara8e/tBeCvCRk0/TpTrepjK+VbEeVGenzP0OD2XJ+leQL8X9L8R6g194mQ21zMMSeVGTHwMfLjJx04r7TAVacKjdR2Vj5vMpz5I+zV22eueDrHUjObqC7ZUbOQuPpzXpNvbtHESxyT1rxKy+Mfw90PwnI+lXEl1qaKRCq2si/P2yWUDH410vg/47+D/ABFbx2+sXS6NfgBWW6bEbdsh8YHOBg4NfOYapTnmlWtV0ey7H0Vaq1hKdGL6ano8icHIrrfhpaM3iczr0SFi3tk4H9a5KKa3vollsriG4RujwuHU/QivWvh1o72eiPeyjDznjI5CgnH881x8X14VIUsInrJ8z9I/8GxngYOLnV7K33nZazpdvqWmTWN1EHRxjnt3Br4W/ae+HPxOiuDcabqN9e6AF/eWMPyDAySeOX4AyCeMZxX6ATRggnFY+q6TZ6lbGC9t0mQjowzXzUlWpVfrGGdpWt5NdmdMZxlH2VXWPluvNH4uFXRysi7WHBGMc/Snqa/Rn4ifsqeD/Fl29/awfY7piSZIjsJ+uOD+IrxHUv2I/EUd0RpWuSNH6TRqT+jD+VepS4nppcuJhKD9G18mkzlqZVN605KS9UvzPl2NqsQ211e3UdrZW8txcSsFSKIbmY+wr6n0L9ifVWlX+2dcZQG+YIFQEfmT+VfQfw8/Z18E+CCssFlFPc5yZHXcSfqa5cVnqq6YSm5Pu1ypffZ/cjspYH2a/fSS9NX+B5J+zL8Atb0mU+JfEs1xbCbgWqSFVx6MAcM3A6jgcda+ybe3SOJUjUKqgKAOwFNtbOKKNUijWNAMBVGAK0Y48cYrhoUJqTq1pc05bv8ARdkKpVUlywVoo//Z"><div><div class="name">Liam A</div><span class="online">● &nbsp;online</span><div class="rating">★ 4.5</div></div></div><div class="country">🇩🇪 &nbsp;Ujerumani</div><div class="detail">MUDA WA CHAT : Dakika 10</div><div class="detail">ANACHOTAKA : Kufuga Ng'ombe na Kuchunga</div><div class="actions"><button class="chat">☏ &nbsp; ANZA CHAT</button><div class="payout">TZS 20,000<small>Max Payout</small></div></div></section>
+ <section class="profile"><span class="tick">✓</span><div class="person"><img class="avatar" src="data:image/jpeg;base64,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"><div><div class="name">Noah B</div><span class="online">● &nbsp;online</span><div class="rating">★ 4.6</div></div></div><div class="country">🇫🇷 &nbsp;Ufaransa</div><div class="detail">MUDA WA CHAT : Dakika 15</div><div class="detail">ANACHOTAKA : Kujifunza Kupika Ugali na Mboga</div><div class="actions"><button class="chat">☏ &nbsp; ANZA CHAT</button><div class="payout">TZS 31,500<small>Max Payout</small></div></div></section>
+ <section class="profile"><span class="tick">✓</span><div class="person"><img class="avatar" src="data:image/jpeg;base64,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"><div><div class="name">Oliver C</div><span class="online">● &nbsp;online</span><div class="rating">★ 4.7</div></div></div><div class="country">🇬🇧 &nbsp;Uingereza</div><div class="detail">MUDA WA CHAT : Dakika 20</div><div class="detail">ANACHOTAKA : Kilimo cha Mahindi na Mboga</div><div class="actions"><button class="chat">☏ &nbsp; ANZA CHAT</button><div class="payout">TZS 45,000<small>Max Payout</small></div></div></section>
+
+<div id="extraProfiles"></div>
+<div class="pagination" id="pagination">
+  <button onclick="changePage(-1)">← &nbsp; Iliyopita</button>
+  <span id="pageNumber">1 / 5</span>
+  <button onclick="changePage(1)">Ijayo &nbsp; →</button>
+</div>
+<section class="payout-board">
+  <h3>⚡ MALIPO YA MOJA KWA MOJA</h3>
+  <div class="demo-note">DATA ZA MFANO (DEMO)</div>
+  <div id="payoutRows"></div>
+</section>
+<section class="testimonials">
+  <h3>🗣️ USHUHUDA WA WATUMIAJI (MIKOA YOTE)</h3>
+  <p class="test-intro">Tazama mifano ya maoni ya watumiaji kuhusu huduma.</p>
+  <div id="testimonialRows"></div>
+  <div class="demo-note light">USHUHUDA WA MFANO — SI MAONI HALISI YA WATEJA</div>
+</section>
+<div class="toast-demo"><span>✓</span><div><b>Fatma Kheri (Pemba)</b><br>mfano wa taarifa ya malipo <b>TZS 60,000</b><small>data za demo</small></div></div>
+
+</main>
+<div class="assist"><button onclick="openContact()">☏ &nbsp; CUSTOMER ASSISTANCE</button><button class="wa">◉</button></div>
+<div class="scrim" id="menu"><aside class="drawer"><div class="drawerhead"><span style="color:#13a7ef">☰</span>&nbsp; MENYU KUU<button class="close" onclick="closeAll()">×</button></div>
+<button class="navbtn signup" onclick="window.location.href='https://moxeraagencies.com/register?ref=Mbikiye'">♟ &nbsp; FUNGUA AKAUNTI / JISAJILI HAPA</button>
+<button class="navbtn" onclick="closeAll()">🏠 &nbsp; HOME</button>
+<button class="navbtn" onclick="openHow()">❔ &nbsp; HOW IT WORKS</button>
+<button class="navbtn" onclick="openRegister()">▣ &nbsp; WITHDRAW FUNDS</button>
+<button class="navbtn" onclick="openRegister()">▤ &nbsp; WITHDRAW HISTORY</button>
+<button class="navbtn" onclick="openContact()">☏ &nbsp; CONTACT / SUPPORT</button></aside></div>
+<div class="scrim" id="how"><div class="modal"><button class="x" onclick="closeAll()">×</button><h3>🔵 NAMNA DOMMAX.SITE INAVYOFANYA KAZI</h3>
+<div class="step"><b>1 &nbsp; Chagua Mzungu / Mteja</b>Kwenye ukurasa mkuu, utaona orodha ya wageni au wazungu mbalimbali wenye muda wao maalum wa kuchati na malipo yanayolingana nao.</div>
+<div class="step"><b>2 &nbsp; Anza Mazungumzo (Chat)</b>Jibu maswali ya mteja mpaka ujumbe wa tano ambapo anakumbia muda umeshia na kukupa pongezi.</div>
+<div class="step"><b>3 &nbsp; Jipatie Kipato Halisi</b>Kila ujumbe unaoyojibiwa, salio lako linaongezeka moja kwa moja kwenye akaunti.</div>
+<div class="step"><b>4 &nbsp; Toa Pesa Yako Haraka</b>Unaweza kutoa fedha zako wakati wowote kwenda kwenye namba yako ya simu kwa uharishi kabisa.</div>
+<button class="fullbtn" onclick="closeAll()">FUNGA</button></div></div>
+<div class="scrim" id="register"><div class="modal"><button class="x" onclick="closeAll()">×</button><h3>📝 NAMNA YA KUJAZA TAARIFA WAKATI WA KUJISAJILI ANGALIA MFANO</h3>
+<div class="regtext">
+<p>👉 <b>MAJINA YAKO MAWILI:</b> Andika yaliyosajili laini yako hata kama kakusajilia mtu andika tu hakuna shida.</p>
+<p>👉 <b>USERNAME:</b> Mfano ALLY35, MBIKIYE307, ASHA12, JULIETHU09 au andika namba yeyote mbele.</p>
+<p>👉 <b>NAMBA YA SIMU:</b> Anza na 255 (mfano 2557XXXXXXXX).</p>
+<p>👉 <b>EMAIL YAKO:</b> Mfano jina lako@gmail.com</p>
+<p>👉 <b>PASSWORD YAKO:</b> Weka nenosiri lako.</p>
+<p>👉 <b>RUDIA PASSWORD:</b> Rudia kuandika nenosiri lako.</p>
+<p>✅ <b>TICK:</b> Tick ka box kadogo.</p>
+<p>🔥 <b>GUSA SIGN UP:</b> Utafika hatua ya kulipia 16,000 TU mara moja kulingana na mwongozo wa mtandao wako.</p>
+<div class="ready">Je, umesoma na upo tayari?</div>
+<button class="greenbtn" onclick="window.location.href='https://moxeraagencies.com/register?ref=Mbikiye'">♟ &nbsp; JISAJILI HAPA</button>
+</div></div></div>
+
+<div class="scrim" id="contact"><div class="modal" style="width:min(88%,420px);text-align:center">
+<button class="x" onclick="closeAll()">×</button>
+<div style="width:68px;height:68px;margin:8px auto 16px;border-radius:20px;background:#fff2c9;color:#c77a00;display:grid;place-items:center;font-size:30px">☎</div>
+<h3 style="margin:0 0 10px">Wasiliana na Huduma kwa Wateja</h3>
+<div style="font-size:13px;color:#697386;margin-bottom:24px">Chagua njia unayotaka kutumia kuwasiliana nasi</div>
+<a href="sms:0770096368" style="display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;color:#202b40;border:1px solid #e5e8ef;border-radius:16px;padding:13px;margin:10px 0">
+<span style="font-size:24px;color:#087df2">✉</span><span style="flex:1"><b style="font-size:13px">Tuma SMS ya Kawaida</b><br><small style="color:#7b8491">Bonyeza kutuma ujumbe wa msaada</small></span><span style="color:#9aa3b0">➜</span>
+</a>
+<a href="https://whatsapp.com/channel/0029VbDi3vYJUM2gd0dEi32i" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;text-align:left;text-decoration:none;color:#202b40;border:1px solid #e5e8ef;border-radius:16px;padding:13px;margin:10px 0">
+<span style="font-size:24px;color:#22bd72">◉</span><span style="flex:1"><b style="font-size:13px">WhatsApp Channel</b><br><small style="color:#7b8491">Ungana na jamii yetu</small></span><span style="color:#9aa3b0">➜</span>
+</a>
+<button class="fullbtn" style="background:white;color:#202638;box-shadow:0 3px 12px #0002;border:1px solid #edf0f4" onclick="closeAll()">← &nbsp; FUNGA</button>
+</div></div>
+
+<script>
+function closeAll(){document.querySelectorAll('.scrim').forEach(x=>x.style.display='none')}
+function openMenu(){closeAll();document.getElementById('menu').style.display='block'}
+function openHow(){closeAll();document.getElementById('how').style.display='block'}
+function openRegister(){closeAll();document.getElementById('register').style.display='block'}
+function openContact(){closeAll();document.getElementById('contact').style.display='block'}
+document.querySelectorAll('.scrim').forEach(el=>el.addEventListener('click',e=>{if(e.target===el)closeAll()}));
+
+const extraPeople = [
+["Mia R","🇺🇸","Marekani",35,"Kujifunza Kiswahili","TZS 72,000","4.8"],
+["Lucas P","🇨🇦","Canada",40,"Kuzungumza kuhusu michezo","TZS 78,000","4.7"],
+["Sofia M","🇮🇹","Italia",25,"Kujifunza mapishi ya Tanzania","TZS 58,000","4.9"],
+["Daniel K","🇳🇱","Uholanzi",30,"Kujifunza kuhusu maisha Tanzania","TZS 66,500","4.6"],
+["Emma W","🇦🇺","Australia",20,"Kuzungumza kuhusu muziki","TZS 45,000","4.8"],
+["Oliver J","🇸🇪","Uswidi",25,"Kujifunza Kiswahili","TZS 55,000","4.7"],
+["Ava T","🇳🇿","New Zealand",30,"Kujifunza vyakula vya Afrika","TZS 62,000","4.9"],
+["Noah D","🇧🇪","Ubelgiji",15,"Kuzungumza kuhusu mpira","TZS 36,000","4.5"],
+["Ella B","🇮🇪","Ireland",20,"Kujifunza kuhusu utamaduni","TZS 48,000","4.8"],
+["Leo F","🇵🇹","Ureno",35,"Kuzungumza kuhusu biashara","TZS 70,000","4.6"],
+["Grace H","🇩🇰","Denmark",25,"Kujifunza mapishi ya ugali","TZS 56,000","4.9"],
+["Ethan C","🇳🇴","Norway",30,"Kuzungumza kuhusu teknolojia","TZS 64,000","4.7"],
+["Chloe N","🇪🇸","Hispania",20,"Kujifunza Kiswahili","TZS 47,500","4.8"],
+["James V","🇨🇭","Uswisi",40,"Kuzungumza kuhusu safari","TZS 82,000","4.9"],
+["Lily G","🇫🇮","Finland",15,"Kujifunza muziki wa Afrika","TZS 34,000","4.6"],
+["Henry S","🇦🇹","Austria",25,"Kuzungumza kuhusu kilimo","TZS 54,000","4.7"],
+["Amelia Q","🇯🇵","Japani",30,"Kujifunza lugha ya Kiswahili","TZS 65,000","4.8"],
+["Benjamin E","🇰🇷","Korea Kusini",20,"Kuzungumza kuhusu michezo","TZS 49,000","4.5"],
+["Isabella L","🇧🇷","Brazil",35,"Kujifunza mapishi ya Tanzania","TZS 73,000","4.9"],
+["Mason Y","🇿🇦","Afrika Kusini",15,"Kuzungumza kuhusu muziki","TZS 32,000","4.6"],
+["Harper Z","🇬🇷","Ugiriki",25,"Kujifunza kuhusu maisha Tanzania","TZS 57,000","4.8"],
+["Logan U","🇵🇱","Poland",30,"Kuzungumza kuhusu mpira","TZS 63,000","4.7"],
+["Evelyn O","🇨🇿","Czechia",20,"Kujifunza Kiswahili","TZS 46,000","4.9"],
+["Jack I","🇲🇽","Mexico",40,"Kuzungumza kuhusu utamaduni","TZS 80,000","4.6"],
+["Scarlett A","🇸🇬","Singapore",25,"Kujifunza vyakula vya Tanzania","TZS 59,000","4.8"],
+["Aiden R","🇦🇪","UAE",15,"Kuzungumza kuhusu biashara","TZS 35,000","4.7"],
+["Victoria P","🇹🇷","Uturuki",30,"Kujifunza Kiswahili","TZS 67,000","4.9"],
+["Sebastian M","🇨🇱","Chile",20,"Kuzungumza kuhusu kilimo","TZS 50,000","4.5"],
+["Aria D","🇮🇳","India",35,"Kujifunza mapishi ya ugali","TZS 74,000","4.8"],
+["David B","🇦🇷","Argentina",25,"Kuzungumza kuhusu michezo","TZS 55,000","4.6"],
+["Nora C","🇲🇹","Malta",30,"Kujifunza utamaduni wa Tanzania","TZS 61,000","4.9"],
+["Samuel W","🇭🇺","Hungary",20,"Kuzungumza kuhusu muziki","TZS 48,000","4.7"],
+["Zoe K","🇮🇸","Iceland",35,"Kujifunza Kiswahili","TZS 76,000","4.8"]
+];
+const existingProfiles = [...document.querySelectorAll('.profile')];
+const allProfileCards = [...existingProfiles];
+const portraitSources = [...document.querySelectorAll('.avatar')].map(x=>x.src);
+extraPeople.forEach((p,i)=>{
+ const card=document.createElement('section'); card.className='profile';
+ const photo=portraitSources[i%portraitSources.length];
+ card.innerHTML=`<span class="tick">✓</span><div class="person"><img class="avatar" src="${photo}"><div><div class="name">${p[0]}</div><span class="online">● &nbsp;online</span><div class="rating">★ ${p[6]}</div></div></div><div class="country">${p[1]} &nbsp;${p[2]}</div><div class="detail">MUDA WA CHAT : Dakika ${p[3]}</div><div class="detail">ANACHOTAKA : ${p[4]}</div><div class="actions"><button class="chat">☏ &nbsp; ANZA CHAT</button><div class="payout">${p[5]}<small>Max Payout</small></div></div>`;
+ document.getElementById('extraProfiles').appendChild(card); allProfileCards.push(card);
+});
+let currentPage=1;
+function changePage(delta){
+ currentPage=Math.max(1,Math.min(5,currentPage+delta));
+ allProfileCards.forEach((card,i)=>card.style.display=(Math.floor(i/7)+1===currentPage?'block':'none'));
+ document.getElementById('pageNumber').textContent=currentPage+' / 5';
+}
+changePage(0);
+const paymentExamples=[
+["Erick Mrema (Morogoro)","HALOPESA","TZS 56,000"],
+["Zainabu Kassim (Dodoma)","M-PESA","TZS 48,000"],
+["Emmanuel Petro (Iringa)","TIGO PESA","TZS 39,000"],
+["Fatma Kheri (Pemba)","M-PESA","TZS 60,000"],
+["Godfrey Lyimo (Singida)","AIRTEL MONEY","TZS 47,000"]
+];
+document.getElementById('payoutRows').innerHTML=paymentExamples.map(x=>`<div class="payout-row"><span class="check">●</span><span class="who">${x[0]}</span><span class="method">${x[1]}</span><span class="amount">${x[2]}</span><span class="ago">mfano</span></div>`).join('');
+const testimonialExamples=[
+["Emmanuel Petro","Iringa","Kazi nzuri sana! Huu ni mfano wa maoni ya mtumiaji.","TZS 39,000 (Tigo Pesa)"],
+["Fatma Kheri","Pemba","Mfano wa maoni kuhusu huduma na matumizi ya mfumo.","TZS 60,000 (M-Pesa)"],
+["Godfrey Lyimo","Singida","Mfano wa maoni kuhusu uzoefu wa kutumia tovuti.","TZS 47,000 (Airtel Money)"],
+["Lilian Joseph","Shinyanga","Mfano wa maoni kuhusu mazungumzo na wageni.","TZS 75,000 (Tigo Pesa)"],
+["Salum Kichwabucha","Kigoma","Mfano wa maoni kuhusu huduma kwa wateja.","TZS 50,000 (Halopesa)"],
+["Khadija Mbwana","Lindi","Mfano wa maoni kuhusu matumizi ya tovuti.","TZS 43,000 (M-Pesa)"]
+];
+document.getElementById('testimonialRows').innerHTML=testimonialExamples.map(x=>`<div class="test-row"><span class="region">📍 ${x[1]}</span><b>♟ ${x[0]}</b><em>“${x[2]}”</em><span class="money">▣ ${x[3]}</span></div>`).join('');
+
+</script></body></html>
