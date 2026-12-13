@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dommax.site</title>
+    <!-- FontAwesome kwa ajili ya Alama (Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            padding-bottom: 90px;
+        }
+
+        /* --- KICHWA CHA JUU (HEADER) SAFI NA CHA KISASA --- */
+        .header {
+            background-color: #ffffff;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .header-left-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Icon ya duara yenye muonekano maridadi */
+        .logo-circle-icon {
+            width: 48px;
+            height: 48px;
+            background: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.15);
+            border: 1.5px solid #e0f2fe;
+            flex-shrink: 0;
+        }
+
+        .logo-circle-icon i {
+            font-size: 24px;
+            color: #0066ff;
+        }
+
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+        }
+
+        .logo-text {
+            font-weight: 900;
+            font-size: 26px;
+            color: #0066ff;
+            letter-spacing: -0.5px;
+            line-height: 1;
+        }
+
+        /* Pill inayonyesha idadi ya wazungu chini ya jina */
+        .header-live-pill {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid #10b981;
+            padding: 3px 10px;
+            border-radius: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #059669;
+            width: fit-content;
+            margin-top: 3px;
+        }
+
+        .online-dot-small {
+            width: 7px;
+            height: 7px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        /* --- VIMISTARI VITATU VYA MENU (HAMBURGER) --- */
+        .menu-hamburger-btn {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            color: #1e293b;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .menu-hamburger-btn:hover {
+            background: #f1f5f9;
+            transform: scale(1.05);
+        }
+
+        /* --- SIDEBAR / DROPDOWN YA MENU --- */
+        .dropdown-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            z-index: 4000;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .dropdown-menu-overlay.active {
+            display: flex;
+        }
+
+        .dropdown-menu-card {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            width: 280px;
+            height: 100%;
+            padding: 25px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+            border-left: 2px solid #0066ff;
+            animation: slideInRight 0.3s ease;
+            overflow-y: auto;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .dropdown-menu-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 12px;
+            margin-bottom: 5px;
+        }
+
+        .dropdown-menu-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .dropdown-close-btn {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .menu-item-link {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 12px 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+        }
+
+        .menu-item-link:hover {
+            background: #0066ff;
+            border-color: #60a5fa;
+            transform: translateX(-3px);
+        }
+
+        .menu-item-link i {
+            color: #38bdf8;
+            font-size: 14px;
+        }
+
+        .menu-item-link.register-highlight {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-color: #34d399;
+            margin-top: 5px;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+        .menu-item-link.register-highlight i {
+            color: #ffffff;
+        }
+
+        /* --- HOW IT WORKS MODAL STYLES --- */
+        .how-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 15px;
+        }
+
+        .how-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .how-modal-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            max-height: 85vh;
+            border-radius: 24px;
+            padding: 24px 20px;
+            position: relative;
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .how-modal-overlay.active .how-modal-card {
+            transform: scale(1);
+        }
+
+        .how-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .how-modal-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .how-modal-close {
+            background: transparent;
+            border: none;
+            font-size: 18px;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .how-step-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0066ff;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .how-step-title {
+            font-size: 13px;
+            font-weight: 900;
+            color: #1e293b;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .how-step-desc {
+            font-size: 11px;
+            color: #475569;
+            line-height: 1.5;
+            font-weight: 600;
+        }
+
+        /* --- SEHEMU YA BALANCE NA WITHDRAW YAKIWA YAMEFANANA KWA MLAZO --- */
+        .user-action-bar {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 18px 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.03);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .header-balance-box, .header-withdraw-pill {
+            flex: 1;
+            padding: 16px 14px;
+            border-radius: 18px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: transform 0.2s ease;
+        }
+
+        .header-balance-box:hover, .header-withdraw-pill:hover {
+            transform: translateY(-2px);
+        }
+
+        .header-balance-box {
+            background: linear-gradient(135deg, #090d16, #1e1b4b, #0f172a);
+            color: white;
+            border: 2px solid #0066ff;
+            box-shadow: 0 6px 18px rgba(0, 102, 255, 0.35);
+        }
+
+        .header-withdraw-pill {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: 2px solid #6ee7b7;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
+            font-weight: 900;
+            font-size: 13px;
+        }
+
+        .header-balance-title {
+            font-size: 10px;
+            color: #93c5fd;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            margin-bottom: 4px;
+        }
+
+        .header-balance-amount {
+            font-size: 16px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 1px;
+        }
+
+        /* --- VITUFE VYA HISTORY NA FUNGUA AKAUNTI HAPA --- */
+        .history-btn-container {
+            max-width: 500px;
+            margin: 10px auto 0 auto;
+            padding: 0 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .withdraw-history-btn-toggle {
+            width: 100%;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 2px solid #0066ff;
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
+            text-transform: uppercase;
+            transition: transform 0.2s;
+        }
+
+        .withdraw-history-btn-toggle:hover {
+            transform: translateY(-2px);
+        }
+
+        .withdraw-history-btn-toggle i {
+            color: #38bdf8;
+            font-size: 15px;
+        }
+
+        .open-account-btn-link {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border: 2px solid #34d399;
+            color: #ffffff;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .open-account-btn-link:hover {
+            transform: translateY(-2px);
+        }
+
+        .open-account-btn-link i {
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        /* --- MODAL YA HISTORY WITHDRAW --- */
+        .history-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 15px;
+        }
+
+        .history-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .history-modal-card {
+            background-color: #f8fafc;
+            width: 100%;
+            max-width: 420px;
+            max-height: 85vh;
+            border-radius: 24px;
+            padding: 20px;
+            position: relative;
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-modal-overlay.active .history-modal-card {
+            transform: scale(1);
+        }
+
+        .history-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .history-modal-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .history-modal-close {
+            background: transparent;
+            border: none;
+            font-size: 18px;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .history-scrollable-area {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-right: 4px;
+        }
+
+        /* --- STYLES ZA RISITI YA MUAMALA --- */
+        .receipt-card-item {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .receipt-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .receipt-title-tag {
+            font-size: 12px;
+            font-weight: 900;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .approved-badge-pill {
+            background-color: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.2);
+        }
+
+        .receipt-detail-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .receipt-detail-label {
+            font-weight: 600;
+        }
+
+        .receipt-detail-val {
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .receipt-detail-val.blue-text {
+            color: #0066ff;
+        }
+
+        .receipt-detail-val.green-text {
+            color: #16a34a;
+        }
+
+        .receipt-note-footer {
+            font-size: 10px;
+            color: #64748b;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 6px;
+            font-style: italic;
+        }
+
+        .history-empty-box {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            padding: 30px 0;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .top-banner {
+            text-align: center;
+            padding: 14px 15px;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .top-banner-online-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: #ecfdf5;
+            color: #065f46;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+            border: 1px solid #10b981;
+            margin-bottom: 6px;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #10b981;
+            animation: pulseDot 1.5s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; box-shadow: 0 0 12px #10b981; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        .top-banner-text1 {
+            font-size: 13px;
+            color: #1e293b;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 3px;
+        }
+
+        .top-banner-text2 {
+            font-size: 14px;
+            font-weight: 900;
+            color: #d97706;
+        }
+
+        /* --- MTINDO WA NJIA YA KUTOA PESA NA MAFANIKIO WENYE SHAUKU --- */
+        .withdraw-methods-banner {
+            background: linear-gradient(135deg, #1e1b4b, #0f172a, #1e1b4b);
+            border: 2px solid #f59e0b;
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+            margin-bottom: 12px;
+        }
+
+        .withdraw-methods-title {
+            font-size: 13px;
+            font-weight: 900;
+            color: #fbbf24;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-transform: uppercase;
+        }
+
+        .withdraw-methods-desc {
+            font-size: 11px;
+            color: #e2e8f0;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .withdraw-methods-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .withdraw-method-chip {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 6px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #f8fafc;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            padding: 12px 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 2px solid #e0f2fe;
+            border-top: 5px solid #0284c7;
+            transition: all 0.4s ease-in-out;
+            position: relative;
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .card-top-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #ffffff;
+            border: 2.5px solid #f59e0b;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+
+        .user-meta h4 {
+            font-size: 16px;
+            color: #0f172a;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .user-status-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            color: #065f46;
+            font-weight: 800;
+            background-color: #d1fae5;
+            padding: 4px 12px;
+            border-radius: 16px;
+            border: 1.5px solid #10b981;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+            animation: intenseGlow 1.8s infinite ease-in-out;
+        }
+
+        @keyframes intenseGlow {
+            0% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.4); border-color: #6ee7b7; }
+            50% { box-shadow: 0 0 18px rgba(16, 185, 129, 1), inset 0 0 8px rgba(16, 185, 129, 0.5); border-color: #10b981; transform: scale(1.02); }
+            100% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.4); border-color: #6ee7b7; }
+        }
+
+        .status-dot-green {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981, 0 0 12px #34d399;
+            animation: pulseDot 1.2s infinite;
+        }
+
+        .user-rating-row {
+            font-size: 12px;
+            color: #f59e0b;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .badge-check {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .card-details {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .card-details p {
+            margin-bottom: 3px;
+            font-weight: 600;
+        }
+
+        .card-region {
+            font-size: 11px;
+            color: #0284c7;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-divider {
+            border: none;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            margin-bottom: 12px;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn-chat {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(16, 185, 129, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-chat:hover {
+            transform: translateY(-2px);
+        }
+
+        .earnings-box {
+            text-align: right;
+        }
+
+        .earnings-tzs {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 900;
+            display: inline-block;
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+            margin-bottom: 2px;
+        }
+
+        .earnings-usd {
+            font-size: 10px;
+            color: #64748b;
+            font-weight: 700;
+            display: block;
+        }
+
+        .pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0 10px 0;
+            padding: 10px;
+        }
+
+        .page-btn {
+            background-color: #64748b;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .page-btn:disabled {
+            background-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .page-indicator {
+            background-color: #ffffff;
+            color: #0f172a;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            letter-spacing: 1px;
+        }
+
+        /* --- LIVE TICKER --- */
+        .live-ticker-section {
+            margin-top: 5px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: 16px;
+            padding: 14px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #334155;
+        }
+
+        .live-ticker-header {
+            font-size: 13px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .live-ticker-container {
+            height: 160px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .live-ticker-track {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: absolute;
+            width: 100%;
+            animation: scrollTicker 35s linear infinite;
+        }
+
+        .live-ticker-container:hover .live-ticker-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollTicker {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .ticker-item {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+        }
+
+        .ticker-user-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+        }
+
+        .ticker-network-badge {
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .net-mpesa { background-color: #dc2626; color: white; }
+        .net-tigopesa { background-color: #2563eb; color: white; }
+        .net-airtel { background-color: #dc2626; color: white; }
+        .net-halotel { background-color: #ea580c; color: white; }
+
+        .ticker-amount {
+            color: #4ade80;
+            font-weight: 900;
+        }
+
+        .ticker-time {
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        /* --- SEHEMU YA USHUHUDA WA MIKOA 15+ (TESTIMONIES GRID) --- */
+        .testimonies-section {
+            margin-top: 15px;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .testimonies-header {
+            font-size: 14px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        .testimonies-subtext {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .testimonies-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .testimony-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #10b981;
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .testimony-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .testimony-name {
+            font-size: 12px;
+            font-weight: 800;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .testimony-region-tag {
+            background: #e0f2fe;
+            color: #0284c7;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 8px;
+        }
+
+        .testimony-text {
+            font-size: 11px;
+            color: #475569;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .testimony-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2px;
+            font-size: 10px;
+        }
+
+        .testimony-amount {
+            color: #16a34a;
+            font-weight: 900;
+        }
+
+        .testimony-date {
+            color: #94a3b8;
+        }
+
+        .live-withdraw-popup {
+            position: fixed;
+            bottom: 20px;
+            left: 15px;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border: 3px solid #22c55e;
+            border-radius: 35px;
+            padding: 10px 18px 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 0 20px rgba(34, 197, 94, 0.6), 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            transform: translateY(120%);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            max-width: 350px;
+            animation: neonGlowPulse 2s infinite ease-in-out;
+        }
+
+        @keyframes neonGlowPulse {
+            0% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.4), 0 5px 15px rgba(0,0,0,0.2); }
+            50% { box-shadow: 0 0 25px rgba(34, 197, 94, 0.9), 0 8px 20px rgba(0,0,0,0.3); }
+            100% { box-shadow: 0 0 10px rgba(34, 197, 94, 0.4), 0 5px 15px rgba(0,0,0,0.2); }
+        }
+
+        .live-withdraw-popup.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .lw-icon-wrap {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 15px;
+            flex-shrink: 0;
+            border: 2px solid #a7f3d0;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .lw-content {
+            font-size: 12px;
+            color: #f1f5f9;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .lw-name {
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .lw-amount {
+            color: #4ade80;
+            font-weight: 900;
+        }
+
+        .lw-time {
+            font-size: 10px;
+            color: #94a3b8;
+            margin-left: auto;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .floating-assist {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            cursor: pointer;
+            z-index: 1000;
+            animation: floatUpDown 2.5s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-assist:hover {
+            transform: scale(1.05);
+        }
+
+        .customer-assist-pill {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+            margin-bottom: -8px;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .customer-assist-whatsapp-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3), 0 0 15px rgba(37, 211, 102, 0.5);
+            position: relative;
+            z-index: 1;
+            border: 2px solid #25d366;
+        }
+
+        .customer-assist-whatsapp-icon i {
+            color: #25d366;
+            font-size: 32px;
+        }
+
+        @keyframes floatUpDown {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+
+        .support-modal-overlay, .lock-modal-overlay, .custom-modal-overlay, .success-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            padding: 20px;
+        }
+
+        .support-modal-overlay.active, .lock-modal-overlay.active, .custom-modal-overlay.active, .success-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .support-modal-card, .lock-modal-card, .custom-modal-card, .success-modal-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 380px;
+            border-radius: 24px;
+            padding: 24px 20px;
+            position: relative;
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .support-modal-overlay.active .support-modal-card,
+        .lock-modal-overlay.active .lock-modal-card,
+        .custom-modal-overlay.active .custom-modal-card,
+        .success-modal-overlay.active .success-modal-card {
+            transform: scale(1);
+        }
+
+        .support-close-x, .lock-close-x, .custom-close-x, .success-close-x {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            font-size: 18px;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .support-icon-top, .lock-icon-box {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 16px;
+            margin: 0 auto 14px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #d97706;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.2);
+        }
+
+        .support-title, .lock-title {
+            font-size: 19px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .support-subtitle, .lock-desc {
+            font-size: 13px;
+            color: #475569;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .support-option-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: background 0.2s;
+            text-align: left;
+        }
+
+        .support-option-box:hover {
+            background: #f8fafc;
+        }
+
+        .support-opt-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .support-opt-texts h5 {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .support-opt-texts p {
+            font-size: 11px;
+            color: #64748b;
+        }
+
+        .support-opt-arrow {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .support-close-btn, .lock-back-btn {
+            background: #111827;
+            border: none;
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 13px;
+            padding: 14px;
+            width: 100%;
+            border-radius: 30px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* --- STYLES ZA WITHDRAW FORM --- */
+        .withdraw-modal-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .withdraw-brand-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .withdraw-brand-logo {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #0066ff, #0284c7);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+        }
+
+        .withdraw-brand-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+
+        .withdraw-heading {
+            font-size: 18px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 2px;
+        }
+
+        .withdraw-subheading {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .withdraw-wallet-box {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: 16px;
+            padding: 16px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(15,23,42,0.2);
+        }
+
+        .w-wallet-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #94a3b8;
+        }
+
+        .w-wallet-subbox {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 8px 12px;
+            border-radius: 12px;
+            text-align: right;
+        }
+
+        .w-wallet-sub-title {
+            font-size: 8px;
+            color: #93c5fd;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .w-wallet-amount {
+            font-size: 14px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .form-group-w {
+            margin-bottom: 12px;
+        }
+
+        .form-label-w {
+            font-size: 11px;
+            font-weight: 800;
+            color: #334155;
+            margin-bottom: 4px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .form-input-w, .form-select-w {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 13px;
+            outline: none;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-weight: 700;
+        }
+
+        .form-input-w:focus, .form-select-w:focus {
+            border-color: #0066ff;
+            background-color: #ffffff;
+        }
+
+        .withdraw-min-text {
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 3px;
+            font-weight: 700;
+        }
+
+        .withdraw-summary-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12px;
+            color: #475569;
+            font-weight: 700;
+        }
+
+        .w-sum-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .w-sum-row.net {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 6px;
+            font-weight: 900;
+            color: #0f172a;
+            font-size: 13px;
+        }
+
+        .initiate-w-btn {
+            background: linear-gradient(135deg, #0066ff, #2563eb);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+            text-transform: uppercase;
+        }
+
+        /* --- STYLES ZA RISITI MPYA YA KISASA NA KUVUTIA (PROFESSIONAL RECEIPT) --- */
+        .transfer-success-box {
+            text-align: center;
+        }
+
+        .transfer-check-circle {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            border-radius: 50%;
+            margin: 0 auto 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #059669;
+            font-size: 26px;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+            border: 2px solid #34d399;
+        }
+
+        .transfer-complete-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .transfer-complete-desc {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .pro-receipt-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #e2e8f0;
+            border-top: 5px solid #10b981;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 16px;
+            text-align: left;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            position: relative;
+        }
+
+        .pro-receipt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1.5px dashed #cbd5e1;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .pro-receipt-brand {
+            font-size: 13px;
+            font-weight: 900;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .pro-receipt-status {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #34d399;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .pro-receipt-body {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .pro-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .pro-label {
+            color: #64748b;
+            font-weight: 700;
+        }
+
+        .pro-val {
+            color: #0f172a;
+            font-weight: 900;
+        }
+
+        .pro-val.highlight-amt {
+            color: #059669;
+            font-size: 14px;
+        }
+
+        .pro-receipt-footer {
+            margin-top: 10px;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 8px;
+            text-align: center;
+            font-size: 10px;
+            color: #94a3b8;
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .done-btn {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 30px;
+            font-weight: 900;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- LIVE CHAT OVERLAY --- */
+        .live-chat-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            z-index: 2500;
+            display: none;
+            flex-direction: column;
+        }
+
+        .live-chat-overlay.active {
+            display: flex;
+        }
+
+        .live-chat-header {
+            background: #f8fafc;
+            padding: 15px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1.5px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            gap: 6px;
+        }
+
+        .chat-top-left-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chat-back-icon-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #0f172a;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .chat-header-user-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .chat-header-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+
+        .chat-header-status {
+            font-size: 10px;
+            color: #10b981;
+            font-weight: 600;
+        }
+
+        .live-chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #ffffff;
+        }
+
+        .chat-info-banner {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #cbd5e1;
+            line-height: 1.4;
+        }
+
+        .chat-msg {
+            max-width: 82%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            animation: fadeInMsg 0.3s ease;
+        }
+
+        @keyframes fadeInMsg {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-msg.foreign {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid #e2e8f0;
+            font-weight: 600;
+        }
+
+        .chat-msg.user {
+            background: linear-gradient(135deg, #0066ff, #0284c7);
+            color: #ffffff;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
+            font-weight: 800;
+        }
+
+        .live-chat-input-bar {
+            background-color: #ffffff;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #e2e8f0;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        .live-chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .live-chat-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .live-chat-input:focus {
+            border-color: #0066ff;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 102, 255, 0.15);
+        }
+
+        .live-chat-send-btn {
+            background: linear-gradient(135deg, #0066ff, #0284c7);
+            color: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .live-chat-send-btn:hover {
+            transform: scale(1.08);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- KICHWA CHA JUU CHA Dommax.site PAMOJA NA IDADI YA WAZUNGU CHINI YAKE -->
+    <header class="header">
+        <div class="header-left-brand">
+            <div class="logo-circle-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+            <div class="logo-text-group">
+                <span class="logo-text">Dommax.site</span>
+                <div class="header-live-pill">
+                    <span class="online-dot-small"></span>
+                    <span id="liveForeignerCount">5,000</span> live
+                </div>
+            </div>
+        </div>
+        
+        <button class="menu-hamburger-btn" onclick="openDropdownMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- DROPDOWN / SIDEBAR MENU MODAL -->
+    <div class="dropdown-menu-overlay" id="dropdownMenuOverlay" onclick="closeDropdownMenu(event)">
+        <div class="dropdown-menu-card" onclick="event.stopPropagation()">
+            <div class="dropdown-menu-header">
+                <div class="dropdown-menu-title"><i class="fa-solid fa-bars-staggered" style="color: #38bdf8;"></i> Menyu Kuu</div>
+                <button class="dropdown-close-btn" onclick="closeDropdownMenuDirect()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <a href="#" class="menu-item-link" onclick="closeDropdownMenuDirect(); window.scrollTo({top:0, behavior:'smooth'});">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+            <a href="#" class="menu-item-link" onclick="closeDropdownMenuDirect(); openHowItWorksModal();">
+                <i class="fa-solid fa-circle-question"></i> How It Works
+            </a>
+            <a href="#" class="menu-item-link" onclick="closeDropdownMenuDirect(); openWithdrawModal();">
+                <i class="fa-solid fa-wallet"></i> Withdraw Funds
+            </a>
+            <a href="#" class="menu-item-link" onclick="closeDropdownMenuDirect(); openHistoryModal();">
+                <i class="fa-solid fa-receipt"></i> Withdraw History
+            </a>
+            <a href="#" class="menu-item-link" onclick="closeDropdownMenuDirect(); openSupportModal();">
+                <i class="fa-solid fa-headset"></i> Contact / Support
+            </a>
+            <a href="https://moxeraagencies.com/register?ref=Mbikiye" target="_blank" class="menu-item-link register-highlight">
+                <i class="fa-solid fa-user-plus"></i> Fungua Akaunti Hapa
+            </a>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS MODAL -->
+    <div class="how-modal-overlay" id="howItWorksModal">
+        <div class="how-modal-card">
+            <div class="how-modal-header">
+                <div class="how-modal-title">
+                    <i class="fa-solid fa-circle-info" style="color: #0066ff;"></i> Namna Dommax.site Inavyofanya Kazi
+                </div>
+                <button class="how-modal-close" onclick="closeHowItWorksModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="how-step-box">
+                    <div class="how-step-title"><i class="fa-solid fa-1"></i> Chagua Mzungu / Mteja</div>
+                    <div class="how-step-desc">Kwenye ukurasa mkuu, utaona orodha ya wageni au wazungu mbalimbali wenye muda wao maalum wa kuchati na malipo yanayolingana nao.</div>
+                </div>
+
+                <div class="how-step-box">
+                    <div class="how-step-title"><i class="fa-solid fa-2"></i> Anza Mazungumzo (Chat)</div>
+                    <div class="how-step-desc">Mteja anaanza kwa kukusalimia peke yake, unamjibu (mfano: niko salama), kisha mnaendelea 6 kwa 6 mpaka mwisho.</div>
+                </div>
+
+                <div class="how-step-box">
+                    <div class="how-step-title"><i class="fa-solid fa-3"></i> Jipatie Kipato Halisi</div>
+                    <div class="how-step-desc">Kila ujumbe unavyojibiwa, salio lako linaongezeka moja kwa moja kwenye akaunti.</div>
+                </div>
+
+                <div class="how-step-box">
+                    <div class="how-step-title"><i class="fa-solid fa-4"></i> Toa Pesa Yako Haraka</div>
+                    <div class="how-step-desc">Unaweza kutoa fedha zako wakati wowote kwenda kwenye namba yako ya simu kwa urahisi kabisa.</div>
+                </div>
+            </div>
+
+            <button class="lock-back-btn" onclick="closeHowItWorksModal()" style="margin-top: 15px;">Funga</button>
+        </div>
+    </div>
+
+    <div class="top-banner">
+        <div class="top-banner-online-badge">
+            <span class="online-dot"></span>
+            <span id="dynamicDateBadge">Tarehe ya Leo</span>
+        </div>
+        <div class="top-banner-text1" id="dynamicBannerText">🌍 Wageni wako tayari kulipia muda wako</div>
+        <div class="top-banner-text2">Tengeneza kuanzia TZS 50,000 mpaka TZS 100,000 kwa siku</div>
+    </div>
+
+    <!-- SEHEMU YA BALANCE NA WITHDRAW YAKIWA YAMEFANANA KWA MLAZO -->
+    <div class="user-action-bar">
+        <div class="header-balance-box" onclick="openWithdrawModal()">
+            <div class="header-balance-title"><i class="fa-solid fa-wallet" style="font-size:9px;"></i> CURRENT BALANCE</div>
+            <div class="header-balance-amount" id="headerBalanceAmount">TZS 0</div>
+        </div>
+
+        <button class="header-withdraw-pill" onclick="openWithdrawModal()">
+            <i class="fa-solid fa-sack-dollar"></i> Withdraw
+        </button>
+    </div>
+
+    <!-- VITUFE VYA HISTORY NA FUNGUA AKAUNTI HAPA CHINI YAKE -->
+    <div class="history-btn-container">
+        <button class="withdraw-history-btn-toggle" onclick="openHistoryModal()">
+            <span><i class="fa-solid fa-clock-rotate-left"></i> Withdraw History</span>
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        
+        <a href="https://moxeraagencies.com/register?ref=Mbikiye" target="_blank" class="open-account-btn-link">
+            <span><i class="fa-solid fa-user-plus"></i> Fungua Akaunti Hapa</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- MODAL YA HISTORY WITHDRAW -->
+    <div class="history-modal-overlay" id="historyModalOverlay">
+        <div class="history-modal-card">
+            <div class="history-modal-header">
+                <div class="history-modal-title">
+                    <i class="fa-solid fa-receipt" style="color: #0066ff;"></i> Withdraw History
+                </div>
+                <button class="history-modal-close" onclick="closeHistoryModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="history-scrollable-area" id="historyScrollableArea">
+                <div class="history-empty-box">Hakuna miamala ya kutoa pesa bado.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="cardsContainer">
+        <!-- SEHEMU YA NJIA YA KUTOA PESA NA MAFANIKIO YENYE SHAUKU -->
+        <div class="withdraw-methods-banner">
+            <div class="withdraw-methods-title">
+                <i class="fa-solid fa-fire" style="color: #fbbf24;"></i> Njia Rahisi ya Kufikia Mafanikio Yako!
+            </div>
+            <div class="withdraw-methods-desc">
+                Fungua Milango ya Utajiri na Kufikia Mafanikio Yako ya Kifedha Haraka na kwa Usalama! Toa pesa zako moja kwa moja kupitia:
+            </div>
+            <div class="withdraw-methods-grid">
+                <div class="withdraw-method-chip"><i class="fa-solid fa-mobile-screen" style="color: #dc2626;"></i> Mpesa</div>
+                <div class="withdraw-method-chip"><i class="fa-solid fa-mobile-screen" style="color: #2563eb;"></i> Mixx by Yas</div>
+                <div class="withdraw-method-chip"><i class="fa-solid fa-mobile-screen" style="color: #ea580c;"></i> Halopesa</div>
+                <div class="withdraw-method-chip"><i class="fa-solid fa-mobile-screen" style="color: #dc2626;"></i> Airtel Money</div>
+                <div class="withdraw-method-chip"><i class="fa-solid fa-building-columns" style="color: #38bdf8;"></i> NMB</div>
+                <div class="withdraw-method-chip"><i class="fa-solid fa-building-columns" style="color: #60a5fa;"></i> CRDB</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pagination-bar" id="paginationBar">
+        <button class="page-btn" id="prevBtn" onclick="changePage(-1)"><i class="fa-solid fa-arrow-left"></i> Iliyopita</button>
+        <div class="page-indicator" id="pageIndicator">Raundi 1 / 50</div>
+        <button class="page-btn" id="nextBtn" onclick="changePage(1)">Raundi Ijayo <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+
+    <!-- LIVE TICKER YA MALIPO -->
+    <div class="container" style="margin-top: 5px; margin-bottom: 0;">
+        <div class="live-ticker-section">
+            <div class="live-ticker-header">
+                <i class="fa-solid fa-bolt" style="color: #f59e0b;"></i> Malipo ya Moja kwa Moja
+            </div>
+            <div class="live-ticker-container">
+                <div class="live-ticker-track" id="tickerTrack"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEHEMU YA USHUHUDA (TESTIMONIES) -->
+    <div class="container" style="margin-top: 5px; margin-bottom: 20px;">
+        <div class="testimonies-section">
+            <div class="testimonies-header">
+                <i class="fa-solid fa-comments" style="color: #10b981;"></i> Ushuhuda wa Watumiaji (Mikoa Yote)
+            </div>
+            <div class="testimonies-subtext">Tazama kile ambacho watumiaji wetu wanasema baada ya kupokea malipo yao nchi nzima:</div>
+            
+            <div class="testimonies-grid" id="testimoniesGrid"></div>
+        </div>
+    </div>
+
+    <div class="live-withdraw-popup" id="liveWithdrawPopup">
+        <div class="lw-icon-wrap">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div class="lw-content">
+            <span class="lw-name" id="lwName">Amina</span> ametoa hivi punde <span class="lw-amount" id="lwAmount">TSh 45,000</span>
+        </div>
+        <div class="lw-time" id="lwTime">sekunde 3 zilizopita</div>
+    </div>
+
+    <div class="floating-assist" onclick="openSupportModal()">
+        <div class="customer-assist-pill">
+            <i class="fa-solid fa-comment-dots"></i> customer assistance
+        </div>
+        <div class="customer-assist-whatsapp-icon">
+            <i class="fa-brands fa-whatsapp"></i>
+        </div>
+    </div>
+
+    <!-- ENEO LA MAZUNGUMZO (LIVE CHAT OVERLAY) -->
+    <div class="live-chat-overlay" id="liveChatOverlay">
+        <div class="live-chat-header">
+            <div class="chat-top-left-group">
+                <button class="chat-back-icon-btn" onclick="closeLiveChat()"><i class="fa-solid fa-arrow-left"></i></button>
+                <div class="chat-header-user-info">
+                    <div class="chat-header-name" id="chatHeaderName">Dommax.site</div>
+                    <div class="chat-header-status" id="chatHeaderStatus">online</div>
+                </div>
+            </div>
+
+            <!-- Salio ndani ya Chat -->
+            <div class="header-balance-box" style="padding: 6px 12px; flex: unset;" onclick="openWithdrawModal()">
+                <div class="header-balance-title" style="font-size: 6px;"><i class="fa-solid fa-wallet" style="font-size:5px;"></i> CURRENT BALANCE</div>
+                <div class="header-balance-amount" id="chatHeaderBalanceAmount" style="font-size: 10px; letter-spacing: 1px;">TZS 0</div>
+            </div>
+        </div>
+
+        <div class="live-chat-messages" id="chatMessagesContainer"></div>
+
+        <div class="live-chat-input-bar" id="chatInputBar">
+            <input type="text" class="live-chat-input" id="userMessageInput" placeholder="Andika ujumbe wako (Mfano: Niko salama kabisa...)" onkeypress="handleKeyPress(event)">
+            <button class="live-chat-send-btn" onclick="sendUserMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- WITHDRAW MODAL -->
+    <div class="custom-modal-overlay" id="withdrawModal">
+        <div class="custom-modal-card" style="max-width: 400px;">
+            <button class="custom-close-x" onclick="closeWithdrawModal()"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="withdraw-modal-top">
+                <div class="withdraw-brand-area">
+                    <div class="withdraw-brand-logo"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="withdraw-brand-title">Dommax.site</div>
+                </div>
+            </div>
+
+            <div class="withdraw-heading">Withdraw Funds</div>
+            <div class="withdraw-subheading">Safe & Instant Payouts</div>
+
+            <div class="withdraw-wallet-box">
+                <div>
+                    <div class="w-wallet-label">Wallet Balance</div>
+                </div>
+                <div class="w-wallet-subbox">
+                    <div class="w-wallet-sub-title">Main Wallet</div>
+                    <div class="w-wallet-amount" id="modalBalanceDisplay">0.00 TZS</div>
+                </div>
+            </div>
+
+            <div class="form-group-w">
+                <label class="form-label-w">Select Balance Source</label>
+                <select class="form-select-w">
+                    <option>Main Balance</option>
+                </select>
+            </div>
+
+            <div class="form-group-w">
+                <label class="form-label-w">Phone</label>
+                <input type="text" id="withdrawPhoneInput" class="form-input-w" value="0770096368">
+            </div>
+
+            <div class="form-group-w">
+                <label class="form-label-w">Withdrawal Amount</label>
+                <input type="number" class="form-input-w" id="withdrawInputAmount" placeholder="Weka kiasi hapa..." value="" oninput="calculateFee(this)">
+                <div class="withdraw-min-text">Min: 5,000 TZS</div>
+            </div>
+
+            <div class="withdraw-summary-box">
+                <div class="w-sum-row">
+                    <span>Requested Amount</span>
+                    <span id="sumWithdrawAmt">0.00 TZS</span>
+                </div>
+                <div class="w-sum-row">
+                    <span>Fee (Makato)</span>
+                    <span id="sumFeeAmt">0.00 TZS</span>
+                </div>
+                <div class="w-sum-row net">
+                    <span>Net Payout (Utakachopokea)</span>
+                    <span id="sumNetPayout">0.00 TZS</span>
+                </div>
+            </div>
+
+            <button class="initiate-w-btn" onclick="submitWithdrawal()">
+                TOA PESA HAPA <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- TRANSFER COMPLETE SUCCESS MODAL -->
+    <div class="success-modal-overlay" id="successModal">
+        <div class="success-modal-card" style="max-width: 400px;">
+            <button class="success-close-x" onclick="closeSuccessModal()"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="transfer-success-box">
+                <div class="transfer-check-circle">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="transfer-complete-title">Malipo Yamefanikiwa!</div>
+                <div class="transfer-complete-desc">Fedha zako zimetumwa moja kwa moja kwenye simu yako.</div>
+
+                <div class="pro-receipt-card">
+                    <div class="pro-receipt-header">
+                        <div class="pro-receipt-brand">
+                            <i class="fa-solid fa-receipt" style="color: #10b981;"></i> DOMMAX E-RECEIPT
+                        </div>
+                        <div class="pro-receipt-status">APPROVED</div>
+                    </div>
+
+                    <div class="pro-receipt-body">
+                        <div class="pro-row">
+                            <span class="pro-label">Namba ya Simu</span>
+                            <span class="pro-val" id="receiptPhone">0770096368</span>
+                        </div>
+                        <div class="pro-row">
+                            <span class="pro-label">Kiasi kilichotolewa</span>
+                            <span class="pro-val highlight-amt" id="receiptAmount">0 TZS</span>
+                        </div>
+                        <div class="pro-row">
+                            <span class="pro-label">Kitambulisho (Ref ID)</span>
+                            <span class="pro-val" id="receiptRef" style="font-size: 11px; color: #0066ff;">DOMMAXaV0PcVJGO</span>
+                        </div>
+                        <div class="pro-row">
+                            <span class="pro-label">Tarehe na Saa</span>
+                            <span class="pro-val" id="receiptTime" style="font-size: 11px;">11/10/2026, 22:00</span>
+                        </div>
+                    </div>
+
+                    <div class="pro-receipt-footer">
+                        Asante kwa kutumia huduma rasmi za Dommax.site. Salama na Uhakika!
+                    </div>
+                </div>
+
+                <button class="done-btn" onclick="closeSuccessModal()">SAWA, IMETOKA</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCK MODAL -->
+    <div class="lock-modal-overlay" id="lockModal">
+        <div class="lock-modal-card" style="max-width: 400px; padding: 25px 20px; text-align: center;">
+            <button class="lock-close-x" onclick="closeLockModal()"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div style="font-size: 45px; margin-bottom: 8px;">🎉</div>
+            <div class="lock-title" style="color: #047857; font-size: 20px; margin-bottom: 6px;">Hongera Umepata Kiasi hiki!</div>
+            
+            <div style="background: #f0fdf4; border: 1.5px dashed #10b981; padding: 14px; border-radius: 12px; margin-bottom: 14px;">
+                <p style="font-size: 13px; color: #334155; font-weight: 600; margin-bottom: 4px;">Umelipwa jumla ya:</p>
+                <div id="modalLockBalanceDisplay" style="font-size: 24px; font-weight: 900; color: #10b981;">TZS 0</div>
+            </div>
+
+            <div class="lock-desc" style="font-size: 12px; color: #475569; margin-bottom: 16px; line-height: 1.5;">
+                Asante sana kwa kushiriki mazungumzo haya yenye mafanikio. Pesa yako imeongezwa kwenye akaunti yako rasmi!
+            </div>
+
+            <button class="lock-back-btn" onclick="closeLockModal()"><i class="fa-solid fa-check"></i> Sawa, Asante</button>
+        </div>
+    </div>
+
+    <div class="support-modal-overlay" id="supportModal">
+        <div class="support-modal-card" style="text-align: center;">
+            <button class="support-close-x" onclick="closeSupportModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="support-icon-top"><i class="fa-solid fa-phone-volume"></i></div>
+            <div class="support-title">Wasiliana na Huduma kwa Wateja</div>
+            <div class="support-subtitle">Chagua njia unayotaka kutumia kuwasiliana nasi</div>
+            
+            <a href="https://whatsapp.com/channel/0029VbDi3vYJUM2gd0dEi32i" target="_blank" class="support-option-box">
+                <div class="support-opt-left">
+                    <div class="support-opt-icon" style="color: #25d366; font-size: 22px;"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="support-opt-texts"><h5>WhatsApp Channel</h5><p>Ungana na jamii yetu</p></div>
+                </div>
+                <div class="support-opt-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+
+            <a href="sms:0770096368?body=Habari,%20Customer%20Assistance%20Naomba%20Msaada%20Tafadhali" class="support-option-box">
+                <div class="support-opt-left">
+                    <div class="support-opt-icon" style="color: #0066ff; font-size: 22px;"><i class="fa-brands fa-comment-sms"></i></div>
+                    <div class="support-opt-texts"><h5>Tuma SMS ya Kawaida</h5><p>Bonyeza kutuma ujumbe wa msaada</p></div>
+                </div>
+                <div class="support-opt-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+
+            <button class="support-close-btn" onclick="closeSupportModal()" style="background:#ffffff; color:#0f172a; border:1px solid #e2e8f0;"><i class="fa-solid fa-arrow-left-long"></i> Funga</button>
+        </div>
+    </div>
+
+    <script>
+        function updateDailyBannerDate() {
+            const now = new Date();
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const formattedDate = now.toLocaleDateString('sw-TZ', options);
+            
+            document.getElementById('dynamicDateBadge').textContent = "Tarehe ya Leo: " + formattedDate;
+            document.getElementById('dynamicBannerText').innerHTML = `🌍 Wageni wako tayari kulipia muda wako leo (${formattedDate})`;
+        }
+        updateDailyBannerDate();
+        setInterval(updateDailyBannerDate, 60000);
+
+        let userTotalBalance = 0;
+        let withdrawalHistory = [];
+
+        function updateBalanceDisplay() {
+            let formattedBal = userTotalBalance.toLocaleString('en-US') + ".00 TZS";
+            let formattedShort = "TZS " + userTotalBalance.toLocaleString('en-US');
+            
+            document.getElementById('headerBalanceAmount').textContent = formattedShort;
+            document.getElementById('chatHeaderBalanceAmount').textContent = formattedShort;
+            
+            if(document.getElementById('modalBalanceDisplay')) {
+                document.getElementById('modalBalanceDisplay').textContent = formattedBal;
+            }
+            if(document.getElementById('modalLockBalanceDisplay')) {
+                document.getElementById('modalLockBalanceDisplay').textContent = formattedShort;
+            }
+        }
+
+        function calculateFee(input) {
+            let val = parseFloat(input.value) || 0;
+            let fee = 0;
+
+            if (val >= 100000 && val <= 200000) {
+                fee = 3500;
+            } else if (val >= 50000) {
+                fee = 3000;
+            } else if (val >= 20000) {
+                fee = 2000;
+            } else if (val >= 10000) {
+                fee = 1000;
+            } else if (val >= 5000) {
+                fee = 300;
+            } else {
+                fee = 0;
+            }
+
+            let netPayout = val;
+
+            document.getElementById('sumWithdrawAmt').textContent = val.toLocaleString('en-US') + ".00 TZS";
+            document.getElementById('sumFeeAmt').textContent = fee.toLocaleString('en-US') + ".00 TZS";
+            document.getElementById('sumNetPayout').textContent = netPayout.toLocaleString('en-US') + ".00 TZS";
+        }
+
+        function submitWithdrawal() {
+            let phoneVal = document.getElementById('withdrawPhoneInput').value;
+            let amountVal = parseFloat(document.getElementById('withdrawInputAmount').value);
+            
+            if(!amountVal || isNaN(amountVal) || amountVal < 5000) {
+                alert('Tafadhali weka kiasi kisichopungua TZS 5,000!');
+                return;
+            }
+
+            let fee = 0;
+            if (amountVal >= 100000 && amountVal <= 200000) {
+                fee = 3500;
+            } else if (amountVal >= 50000) {
+                fee = 3000;
+            } else if (amountVal >= 20000) {
+                fee = 2000;
+            } else if (amountVal >= 10000) {
+                fee = 1000;
+            } else if (amountVal >= 5000) {
+                fee = 300;
+            }
+
+            let totalDeduction = amountVal + fee;
+
+            if(totalDeduction > userTotalBalance) {
+                alert('Salio lako halitoshi! Ili kutoa TZS ' + amountVal.toLocaleString('en-US') + ' unahitaji angalau TZS ' + totalDeduction.toLocaleString('en-US') + ' kwenye akaunti yako (ikijumuisha makato ya TZS ' + fee.toLocaleString('en-US') + ').');
+                return;
+            }
+
+            userTotalBalance -= totalDeduction;
+            updateBalanceDisplay();
+
+            let now = new Date();
+            let dateStr = now.getDate().toString().padStart(2, '0') + '/' + (now.getMonth() + 1).toString().padStart(2, '0') + '/' + now.getFullYear();
+            let timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0') + ':' + now.getSeconds().toString().padStart(2, '0');
+            let fullDateString = dateStr + ", " + timeStr;
+
+            let randomCode = Math.random().toString(36).substring(2, 10).toUpperCase();
+            let refId = "DOMMAX" + Math.floor(10000000 + Math.random() * 90000000);
+
+            withdrawalHistory.unshift({
+                refId: refId,
+                amount: "TSh " + amountVal.toLocaleString('en-US'),
+                date: fullDateString,
+                status: "imekamilika(approved)"
+            });
+
+            renderHistoryList();
+
+            document.getElementById('receiptPhone').textContent = phoneVal;
+            document.getElementById('receiptAmount').textContent = amountVal.toLocaleString('en-US') + " TZS";
+            document.getElementById('receiptRef').textContent = "DOMMAX" + randomCode;
+            document.getElementById('receiptTime').textContent = fullDateString;
+
+            closeWithdrawModal();
+            document.getElementById('successModal').classList.add('active');
+            
+            document.getElementById('withdrawInputAmount').value = '';
+            document.getElementById('sumWithdrawAmt').textContent = '0.00 TZS';
+            document.getElementById('sumFeeAmt').textContent = '0.00 TZS';
+            document.getElementById('sumNetPayout').textContent = '0.00 TZS';
+        }
+
+        function renderHistoryList() {
+            let container = document.getElementById('historyScrollableArea');
+            if (withdrawalHistory.length === 0) {
+                container.innerHTML = `<div class="history-empty-box">Hakuna miamala ya kutoa pesa bado.</div>`;
+                return;
+            }
+
+            let html = "";
+            withdrawalHistory.forEach(item => {
+                html += `
+                    <div class="receipt-card-item">
+                        <div class="receipt-card-top">
+                            <div class="receipt-title-tag">
+                                <i class="fa-solid fa-file-invoice" style="color: #0066ff;"></i> Risiti ya muamala
+                            </div>
+                            <div class="approved-badge-pill">
+                                <i class="fa-solid fa-circle-check"></i> APPROVED
+                            </div>
+                        </div>
+                        <div class="receipt-detail-row">
+                            <span class="receipt-detail-label">Namba ya muamala</span>
+                            <span class="receipt-detail-val blue-text">${item.refId}</span>
+                        </div>
+                        <div class="receipt-detail-row">
+                            <span class="receipt-detail-label">Kiasi</span>
+                            <span class="receipt-detail-val green-text">${item.amount}</span>
+                        </div>
+                        <div class="receipt-detail-row">
+                            <span class="receipt-detail-label">Tarehe</span>
+                            <span class="receipt-detail-val">${item.date}</span>
+                        </div>
+                        <div class="receipt-detail-row">
+                            <span class="receipt-detail-label">Hali</span>
+                            <span class="receipt-detail-val green-text">${item.status}</span>
+                        </div>
+                        <div class="receipt-note-footer">
+                            Malipo yatakamilika baada ya kuweka namba yako ya kupokea.
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function openHistoryModal() {
+            document.getElementById('historyModalOverlay').classList.add('active');
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModalOverlay').classList.remove('active');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').classList.remove('active');
+        }
+
+        function openDropdownMenu() {
+            document.getElementById('dropdownMenuOverlay').classList.add('active');
+        }
+        function closeDropdownMenu(event) {
+            if(event.target.id === 'dropdownMenuOverlay') {
+                document.getElementById('dropdownMenuOverlay').classList.remove('active');
+            }
+        }
+        function closeDropdownMenuDirect() {
+            document.getElementById('dropdownMenuOverlay').classList.remove('active');
+        }
+
+        function openHowItWorksModal() {
+            document.getElementById('howItWorksModal').classList.add('active');
+        }
+        function closeHowItWorksModal() {
+            document.getElementById('howItWorksModal').classList.remove('active');
+        }
+
+        let currentForeignerCount = 5000;
+        setInterval(() => {
+            if (currentForeignerCount < 100000) {
+                let increment = Math.floor(Math.random() * 34) + 12;
+                currentForeignerCount += increment;
+                if (currentForeignerCount > 100000) currentForeignerCount = 100000;
+            } else {
+                let fluctuation = Math.floor(Math.random() * 11) - 5; 
+                currentForeignerCount += fluctuation;
+            }
+            document.getElementById('liveForeignerCount').textContent = currentForeignerCount.toLocaleString('en-US');
+        }, 3000);
+
+        const regionalTestimonies = [
+            { name: "Juma Ally", region: "Dar es Salaam", text: "Dommax.site imenisaidia sana kutengeneza kipato cha ziada kupitia simu yangu tu nyumbani.", amount: "TZS 45,000", time: "Leo, saa 6:15 kamili", network: "net-mpesa", netName: "M-Pesa" },
+            { name: "Aisha Mohamed", region: "Arusha", text: "Mwanzoni nilikuwa na mashaka lakini baada ya kutoa fedha zangu kupitia Tigo Pesa nikaamini!", amount: "TZS 35,000", time: "Leo, saa 5:30", network: "net-tigopesa", netName: "Tigo Pesa" },
+            { name: "Baraka Mwakalebela", region: "Mbeya", text: "Huduma ni nzuri sana na malipo yanaingia kwenye akaunti haraka sana bila usumbufu.", amount: "TZS 52,000", time: "Jana", network: "net-airtel", netName: "Airtel Money" },
+            { name: "Grace Massawe", region: "Kilimanjaro", text: "Nashukuru sana uongozi kwa fursa hii nzuri ya kufanya chat na wageni.", amount: "TZS 40,000", time: "Jana", network: "net-halotel", netName: "Halopesa" },
+            { name: "Rashid Juma", region: "Zanzibar", text: "Hapa kazi tu! Nimetengeneza pesa nzuri ndani ya muda mfupi sana wa mazungumzo.", amount: "TZS 58,000", time: "Siku 2 zilizopita", network: "net-mpesa", netName: "M-Pesa" },
+            { name: "Neema Kimaro", region: "Mwanza", text: "Mambo ni safi kabisa, nimeshapokea malipo yangu kamili kupitia mtandao wa simu.", amount: "TZS 42,000", time: "Siku 2 zilizopita", network: "net-tigopesa", netName: "Tigo Pesa" },
+            { name: "Hassan Omary", region: "Tanga", text: "Sijuti kujiunga na mfumo huu, ni rahisi na unalipa kweli kweli bila utata wowote.", amount: "TZS 38,000", time: "Siku 3 zilizopita", network: "net-airtel", netName: "Airtel Money" },
+            { name: "Erick Mrema", region: "Morogoro", text: "Nafurahi sana kuona jinsi mfumo unavyofanya kazi kwa uaminifu mkubwa kwa kila mtumiaji.", amount: "TZS 56,000", time: "Siku 3 zilizopita", network: "net-halotel", netName: "Halopesa" },
+            { name: "Zainabu Kassim", region: "Dodoma", text: "Asanteni sana, nimeshaanza kujikwamua kiuchumi kupitia simu yangu ya mkononi.", amount: "TZS 48,000", time: "Siku 4 zilizopita", network: "net-mpesa", netName: "M-Pesa" },
+            { name: "Emmanuel Petro", region: "Iringa", text: "Kazi nzuri sana! Malipo yangu yamewasili salama kabisa kwenye simu yangu leo asubuhi.", amount: "TZS 39,000", time: "Siku 4 zilizopita", network: "net-tigopesa", netName: "Tigo Pesa" },
+            { name: "Fatma Kheri", region: "Pemba", text: "Sikuamini mwanzoni lakini baada ya kutoa 60,000 nimani imeongezeka maradufu.", amount: "TZS 60,000", time: "Siku 5 zilizopita", network: "net-mpesa", netName: "M-Pesa" },
+            { name: "Godfrey Lyimo", region: "Singida", text: "Mfumo rahisi na unaoeleweka. Kila mtu anaweza kufanya hata akiwa kijijini.", amount: "TZS 47,000", time: "Siku 5 zilizopita", network: "net-airtel", netName: "Airtel Money" },
+            { name: "Lilian Joseph", region: "Shinyanga", text: "Nimepata zaidi ya nilivyotarajia mwezi huu kupitia Dommax.site.", amount: "TZS 75,000", time: "Wiki iliyopita", network: "net-tigopesa", netName: "Tigo Pesa" },
+            { name: "Salum Kichwabucha", region: "Kigoma", text: "Pesa inaingia papo hapo ukishamaliza kuchati na wateja wetu.", amount: "TZS 50,000", time: "Wiki iliyopita", network: "net-halotel", netName: "Halopesa" },
+            { name: "Khadija Mbwana", region: "Lindi", text: "Asante kwa huduma bora na ya kuaminika nchi nzima.", amount: "TZS 43,000", time: "Wiki iliyopita", network: "net-mpesa", netName: "M-Pesa" }
+        ];
+
+        function generateTickerItems() {
+            let trackHTML = "";
+            let combinedList = [...regionalTestimonies, ...regionalTestimonies];
+            combinedList.forEach(t => {
+                trackHTML += `
+                    <div class="ticker-item">
+                        <div class="ticker-user-info"><i class="fa-solid fa-circle-check" style="color:#22c55e;"></i> ${t.name} (${t.region})</div>
+                        <span class="ticker-network-badge ${t.network}">${t.netName}</span>
+                        <span class="ticker-amount">${t.amount}</span>
+                        <span class="ticker-time">hivi punde</span>
+                    </div>
+                `;
+            });
+            document.getElementById('tickerTrack').innerHTML = trackHTML;
+        }
+        generateTickerItems();
+
+        function generateTestimoniesGrid() {
+            let gridHTML = "";
+            regionalTestimonies.forEach(t => {
+                gridHTML += `
+                    <div class="testimony-card">
+                        <div class="testimony-top">
+                            <span class="testimony-name"><i class="fa-solid fa-user-check" style="color:#10b981;"></i> ${t.name}</span>
+                            <span class="testimony-region-tag"><i class="fa-solid fa-location-dot"></i> ${t.region}</span>
+                        </div>
+                        <div class="testimony-text">"${t.text}"</div>
+                        <div class="testimony-footer">
+                            <span class="testimony-amount"><i class="fa-solid fa-wallet"></i> ${t.amount} (${t.netName})</span>
+                            <span class="testimony-date">${t.time}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('testimoniesGrid').innerHTML = gridHTML;
+        }
+        generateTestimoniesGrid();
+
+        const profileImagesPool = [
+            "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+            "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+            "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+            "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=150",
+            "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150",
+            "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150",
+            "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=150",
+            "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=150",
+            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150",
+            "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150",
+            "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=150",
+            "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=150",
+            "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=150",
+            "https://images.unsplash.com/photo-1513956589380-bad6acb9b9d4?w=150",
+            "https://images.unsplash.com/photo-1525134479668-1bee5c7c6845?w=150",
+            "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150",
+            "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+            "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150",
+            "https://images.unsplash.com/photo-1544717305-2782549b5136?w=150",
+            "https://images.unsplash.com/photo-1512485694777-2561428a7e8e?w=150",
+            "https://images.unsplash.com/photo-1548142813-c348350df52b?w=150",
+            "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150",
+            "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150",
+            "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150",
+            "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150",
+            "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150"
+        ];
+
+        const namesPool = [
+            "Liam", "Noah", "Oliver", "Elijah", "James", "William", "Benjamin", "Lucas", "Henry", "Alexander",
+            "Harper", "Evelyn", "Abigail", "Emily", "Elizabeth", "Mila", "Ella", "Aria", "Scarlett", "Grace",
+            "Daniel", "Matthew", "Aiden", "Jackson", "Logan", "David", "Joseph", "Samuel", "Sebastian", "Jack",
+            "Chloe", "Victoria", "Penelope", "Riley", "Zoey", "Nora", "Lily", "Eleanor", "Hannah", "Lillian",
+            "Caleb", "Christian", "Jonathan", "Landon", "Theodore", "Gabriel", "Julian", "Nathan", "Isaac", "Hunter",
+            "Wyatt", "Mateo", "Levi", "Aaliyah", "Aurora", "Savannah", "Audrey", "Brooklyn", "Bella", "Lucas"
+        ];
+
+        const greetingsList = [
+            "Mambo vipi mshikaji wangu? 😊 Hali yako ikoje huko?",
+            "Hi huko! Mambo yanakwendaje upande wako leo? ✨",
+            "Hey! Siku yako imeanza vipi huko uliko? 🌟",
+            "Hello rafiki! Matumaini yangu uko poa kabisa. 🤝",
+            "Hujambo! Vipi mambo yanaendaje kwako leo? ☕",
+            "Hi! Hope uko na siku njema yenye mafanikio. 🚀",
+            "Mambo vipi! Unasemaje na shughuli za leo zinapangaje? 🌍",
+            "Hello huko! Karibu tuchati kidogo wakati huu mzuri. 💬",
+            "Hi rafiki yangu! Hali ya hewa ikoje huko kwenu leo? 🌤️",
+            "Hey! Mambo vipi, nimefahi kukuona mtandaoni leo! 👏",
+            "Hello! Je, unapatikana vizuri hapo ulipo kwa ajili ya stori chache? 🍃",
+            "Hi huko! Matumaini yangu mambo yako safi kabisa. 🌺",
+            "Mambo vipi! Karibu tuzungumze mambo mawili matatu ya kuvutia. 🎯",
+            "Hello rafiki! Unaendeleaje na mambo yako ya kila siku? 💼",
+            "Hi! Siku inapita namna gani huko kwenu? 🌈"
+        ];
+
+        const isolatedVillageTopics = [
+            { 
+                topic: "Kuchota Maji Kisimani na Mtoni Asubuhi", 
+                questions: [
+                    "Ninasikia maisha ya kijijini yanapendeza sana asubuhi mnapoamka na kwenda kuchota maji safi kisimani au mtoni. Je, safari ya kwenda kisimani inachukua muda gani? 💧🚶‍♀️",
+                    "Mnapenda kubeba madumu au ndoo za lita ngapi kichwani mnapokwenda kuchota hayo ya kisima? 🏺",
+                    "Kuna changamoto gani wakati wa foleni ya kuchota maji kwenye kisima cha kijiji? 🚰",
+                    "Baada ya kumaliza kuchota maji ya kunywa na kupikia, mnayatumia pia kwa kumwagilia bustani zenu za mboga mboga nyumbani? 🌱"
+                ],
+                farewell: "Nimefurahishwa sana na stori zako za maji ya kisima! 💧 Nakutakia siku njema yenye barakatele na maji safi ya kutosha!"
+            },
+            { 
+                topic: "Kulima Mashamba na Kilimo cha Asili", 
+                questions: [
+                    "Kilimo cha vijijini kinahitaji nguvu nyingi na uvumilivu mkubwa wakati wa kulima kwa majembe ya mkono au kutumia ng'ombe. Je, mnalima mazao gani msimu huu? 🌽🚜",
+                    "Kupalilia shamba na kusubiri mvua zinyeshe kunaleta msisimko wa pekee wakati wa mavuno yanapokaribia. Msimu huu mnatarajia kuvuna nini? 🌾",
+                    "Je, mnapenda kula chakula cha asili kilichopikwa moja kwa moja kutoka shambani kwenda jikoni? 🍲",
+                    "Maisha ya shamba yana amani sana ukilinganisha na kelele za mjini. Unafurahia zaidi kufanya kazi gani shambani? 🌿"
+                ],
+                farewell: "Mazungumzo yetu ya kilimo yamekuwa matamu sana! 🌽 Nakutakia uvunaji mwema wa mazao na mafanikio makubwa kwenye shamba lako!"
+            },
+            { 
+                topic: "Kufuga Kuku wa Kienyeji Kijijini", 
+                questions: [
+                    "Kufuga kuku wa kienyeji huko vijijini kunaleta faida kubwa ya mayai na nyama safi ya asili. Je, unawapa chakula gani asubuhi kuku wako? 🐔🌾",
+                    "Kuku wa kienyeji wanapoatana na kutotoresha vifaranga vingi huwa ni burudani kubwa nyumbani. Una njia gani ya kuwalinda na vipanga? 🐣",
+                    "Unapenda kupika kuku wa kienyeji kwa supu ya nazi au kukaanga na pilipili? 🍲",
+                    "Je, banda la kuku wako lipo karibu na nyumba kuu ili uweze kuwakagua kwa urahisi kila jioni? 🏡"
+                ],
+                farewell: "Asante kwa stori nzuri za kufuga kuku! 🐔 Nakutakia ongezeko kubwa la vifaranga kwenye banda lako na kila la heri."
+            },
+            { 
+                topic: "Kufuga Mbuzi wa Kienyeji Kijijini", 
+                questions: [
+                    "Kufuga mbuzi wa kienyeji ni moja ya biashara na mali inayotegemewa sana vijijini. Je, wewe huwapeleka malishoni vichakani au unawalishia nyumbani? 🐐🌿",
+                    "Mbuzi wanapozaliana na kupata wana, huwa ni furaha kubwa kwa mfugaji. Je, mbuzi wako wanapenda kula majani ya aina gani zaidi? 🍃",
+                    "Kupata maziwa ya mbuzi au kutumia mifugo hii kwa mahitaji ya familia ni jambo la kawaida vijijini. Una mbuzi wangapi kwa sasa? 🏡",
+                    "Je, zizi la mbuzi linajengwa kwa miti imara na juu ya steshi ili kuzuia unyevu wakati wa mvua? 🌧️"
+                ],
+                farewell: "Nimefurahi sana kusikia mikakati yako ya ufugaji wa mbuzi! 🐐 Uwe na wakati mwema na mifugo yako izidi kuzaana kwa wingi!"
+            },
+            { 
+                topic: "Kufuga Ng'ombe wa Kienyeji Kijijini", 
+                questions: [
+                    "Kufuga ng'ombe wa kienyeji kunahitaji malisho mazuri na maji ya kutosha mtoni au kwenye bwawa la kijiji. Je, wewe huwachunga wenyewe au una mchungaji? 🐄🌾",
+                    "Kupata maziwa safi ya ng'ombe kila asubuhi na jioni ni moja ya baraka kubwa za kijijini. Unakunywa maziwa hayo yakiwa masafi au unayachemsha? 🥛",
+                    "Je, ng'ombe wako wanarudi wenyewe zizini jioni baada ya kuchungwa mchana kutwa porini? 🏡",
+                    "Wakati wa kiangazi, changamoto ya maji na malisho kwa ng'ombe huwa kubwa kiasi gani huko kwenu? ☀️"
+                ],
+                farewell: "Ahsante sana kwa stori za ng'ombe! 🐄 Nakutakia malisho ya kijani yenye rutuba na maziwa mengi kila siku!"
+            },
+            { 
+                topic: "Kuvua Samaki Mtoni au Ziwani", 
+                questions: [
+                    "Kuvua samaki wabichi kwenye mto au ziwa la karibu na kijiji kunasisimua sana hasa asubuhi au jioni. Je, mnatumia mitego au ndoana? 🎣🐟",
+                    "Samaki wa asili wa mtoni huwa na ladha tamu sana ukikaangwa au kupikwa kwenye nazi. Unapenda kupikiwa samaki wa aina gani? 🍲",
+                    "Je, mto wa kijijini kwenu huwa na maji tele mwaka mzima au hukauka wakati wa kiangazi? 🌊",
+                    "Kuna uvuvi endelevu mnaoufanya ili kulinda rasilimali za samaki zisiishe? 🛶"
+                ],
+                farewell: "Mazungumzo yetu ya leo yalikuwa ya kustaajabisha sana! 🐟 Nakutakia uvuvi wenye mafanikio makubwa na samaki wengi!"
+            },
+            { 
+                topic: "Kuokota Kuni Porini", 
+                questions: [
+                    "Kwenda porini kuokota kuni kavu kwa ajili ya kupikia chakula cha jioni kwenye jiko la mawe matatu ni utamaduni mzuri sana. Unafanya na nani kazi hiyo? 🪵🔥",
+                    "Kuni za misitu zinapowaka huleta harufu nzuri ya moshi wa asili unaochanganyika na chakula kinachopikwa kwenye sufuria ya udongo. Je, unapenda kupika chakula gani kikuu? 🍲",
+                    "Je, mnatafuta kuni mara ngapi per wiki ili kujiwekea akiba ya kutosha nyumbani kwenu? 🌿",
+                    "Kuna misitu mikubwa ya asili karibu na kijiji chenu inayowapa rasilimali hii ya kuni kwa urahisi? 🌳"
+                ],
+                farewell: "Asante sana kwa kushiriki stori za maisha ya asili! 🔥 Nakutakia jioni njema yenye amani na chakula kitamu kilichopikwa kwa kuni safi!"
+            },
+            { 
+                topic: "Kuokota na Kuvuna Matunda ya Asili", 
+                questions: [
+                    "Wakati mkiwa porini au shambani, je, mnaokota na matunda matamu ya asili ya porini kama matunguu au mapera ya porini? 🌳🍎",
+                    "Kuna misimu maalum ambayo matunda ya asili huwa mengi sana shambani na msituni. Ni tunda gani unapenda kulila kuliko yote? 🍓",
+                    "Kuvuna matunda mabichi ya asili moja kwa moja kutoka kwenye mti wake kunaleta ladha safi na tamu sana. Je, umewahi kuyala? 🍃",
+                    "Matunda ya asili yana vitamini na afya kubwa kwa mwili wa binadamu. Je, mnayatumia kutengenezea juisi ya asili? 🥥"
+                ],
+                farewell: "Nimefurahi kusikia kuhusu matunda matamu ya asili unayoyafaidi! 🍎 Nakutakia afya njema na siku yenye furaha tele!"
+            },
+            { 
+                topic: "Utalii Visiwani Zanzibar na Mji Mkongwe", 
+                questions: [
+                    "Nimekuwa nikisikia habari nzuri sana kuhusu mji wa kihistoria wa Stone Town huko Zanzibar na majengo yake ya kale yenye milango mikubwa ya mbao. Je, umewahi kutembelea huko? 🌴🏛️",
+                    "Visiwa vya Zanzibar vina fukwe nzuri sana za mchanga mweupe na maji ya bluu ya kuvutia. Ni eneo gani zuri zaidi la kutalii huko visiwani? 🌊⛵",
+                    "Zanzibar inajulikana duniani kote kama kisiwa cha viungo (Spice Island). Ni kiungo gani maarufu zaidi kinachopatikana kwa wingi mashambani mwa Zanzibar? 🌿",
+                    "Je, vyakula vya asili vya mwambao kama pilau ya viungo na samaki wa nazi huko Zanzibar vina ladha gani ya kipekee? 🍛🥥"
+                ],
+                farewell: "Ahsante sana kwa kunitembeza kiakili katika visiwa maridadi vya Zanzibar! 🌴 Nakutakia siku njema yenye upepo mwanana wa pwani!"
+            }
+        ];
+
+        const europeanCountries = [
+            { name: "Ujerumani", flag: "🇩🇪" },
+            { name: "Ufaransa", flag: "🇫🇷" },
+            { name: "Uingereza", flag: "🇬🇧" },
+            { name: "Uholanzi", flag: "🇳🇱" },
+            { name: "Uswisi", flag: "🇨🇭" }
+        ];
+
+        const timeAndPayOptions = [
+            { minutes: "Dakika 10", pay: 20000 },
+            { minutes: "Dakika 15", pay: 30000 },
+            { minutes: "Dakika 20", pay: 42000 },
+            { minutes: "Dakika 25", pay: 55000 },
+            { minutes: "Dakika 30", pay: 65000 }
+        ];
+
+        let allUsers = [];
+
+        const totalRounds = 50;
+        const cardsPerRound = 30;
+        const totalCardsCount = totalRounds * cardsPerRound;
+
+        for (let i = 0; i < totalCardsCount; i++) {
+            let nameBase = namesPool[i % namesPool.length] + " " + String.fromCharCode(65 + (i % 26)) + " #" + (i + 1);
+            let optionIndex = i % timeAndPayOptions.length;
+            let chosenOption = timeAndPayOptions[optionIndex];
+            
+            let tzsValNum = chosenOption.pay + ((i % 4) * 1500);
+            
+            let assignedTopicObj;
+            if (i % 15 === 0) {
+                assignedTopicObj = isolatedVillageTopics[8]; 
+            } else {
+                assignedTopicObj = isolatedVillageTopics[i % 8]; 
+            }
+
+            let countryObj = europeanCountries[i % europeanCountries.length];
+            let imgUrl = profileImagesPool[i % profileImagesPool.length];
+            let greetingText = greetingsList[i % greetingsList.length];
+
+            allUsers.push({
+                id: i,
+                name: nameBase,
+                time: chosenOption.minutes,
+                wants: assignedTopicObj.topic,
+                greeting: greetingText,
+                questionsList: assignedTopicObj.questions,
+                farewell: assignedTopicObj.farewell,
+                tzsNum: tzsValNum,
+                tzs: tzsValNum.toLocaleString('en-US'),
+                rating: (4.5 + (i % 5) * 0.1).toFixed(1),
+                img: imgUrl,
+                countryName: countryObj.name,
+                countryFlag: countryObj.flag
+            });
+        }
+
+        let currentPage = 1;
+        const totalPages = totalRounds;
+
+        function renderPage(page) {
+            const container = document.getElementById('cardsContainer');
+            
+            let html = `
+                <div class="withdraw-methods-banner">
+                    <div class="withdraw-methods-title">
+                        <i class="fa-solid fa-fire" style="color: #fbbf24;"></i> Njia Rahisi ya Kufikia Mafanikio Yako!
+                    </div>
+                    <div class="withdraw-methods-desc">
+                        Fungua Milango ya Utajiri na Kufikia Mafanikio Yako ya Kifedha Haraka na kwa Usalama! Toa pesa zako moja kwa moja kupitia:
+                    </div>
+                    <div class="withdraw-methods-grid">
+                        <div class="withdraw-method-chip"><i class="fa-solid fa-mobile-screen" style="color: #dc2626;"></i> Mpesa</div>
+                        <div class="withdraw-method-chip"><i class="fa-solid fa-mobile-screen" style="color: #2563eb;"></i> Mixx by Yas</div>
+                        <div class="withdraw-method-chip"><i class="fa-solid fa-mobile-screen" style="color: #ea580c;"></i> Halopesa</div>
+                        <div class="withdraw-method-chip"><i class="fa-solid fa-mobile-screen" style="color: #dc2626;"></i> Airtel Money</div>
+                        <div class="withdraw-method-chip"><i class="fa-solid fa-building-columns" style="color: #38bdf8;"></i> NMB</div>
+                        <div class="withdraw-method-chip"><i class="fa-solid fa-building-columns" style="color: #60a5fa;"></i> CRDB</div>
+                    </div>
+                </div>
+            `;
+            
+            let startIndex = (page - 1) * cardsPerRound;
+            let endIndex = startIndex + cardsPerRound;
+            let pageUsers = allUsers.slice(startIndex, endIndex);
+
+            pageUsers.forEach(u => {
+                html += `
+                    <div class="card" id="card-${u.id}">
+                        <div class="badge-check"><i class="fa-solid fa-check"></i></div>
+                        <div class="card-top-row">
+                            <img src="${u.img}" class="profile-img">
+                            <div class="user-meta">
+                                <h4>${u.name}</h4>
+                                <div class="user-status-row"><span class="status-dot-green"></span> online</div>
+                                <div class="user-rating-row">★ ${u.rating}</div>
+                            </div>
+                        </div>
+                        <div class="card-region"><span>${u.countryFlag}</span> ${u.countryName}</div>
+                        <div class="card-details"><p>MUDA WA CHAT : ${u.time}</p><p>ANACHOTAKA : ${u.wants}</p></div>
+                        <hr class="card-divider">
+                        <div class="card-footer">
+                            <button class="btn-chat" onclick="startLiveChat(${u.id})">
+                                <i class="fa-solid fa-comment-dots"></i> ANZA CHAT
+                            </button>
+                            <div class="earnings-box">
+                                <div class="earnings-tzs">TZS ${u.tzs}</div>
+                                <span class="earnings-usd">Max Payout</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+        renderPage(1);
+
+        function changePage(direction) {
+            currentPage += direction;
+            if (currentPage < 1) currentPage = totalPages;
+            if (currentPage > totalPages) currentPage = 1;
+            
+            renderPage(currentPage);
+            document.getElementById('pageIndicator').textContent = `Raundi ${currentPage} / ${totalPages}`;
+            document.getElementById('prevBtn').disabled = false;
+            document.getElementById('nextBtn').disabled = false;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        setInterval(() => {
+            let startIndex = (currentPage - 1) * cardsPerRound;
+            let endIndex = startIndex + cardsPerRound;
+            let poolShift = Math.floor(Math.random() * 300) + 50;
+            
+            for (let i = startIndex; i < endIndex; i++) {
+                let newIndex = (i + poolShift) % allUsers.length;
+                let u = allUsers[newIndex];
+                let cardEl = document.getElementById(`card-${allUsers[i].id}`);
+                
+                if (cardEl) {
+                    cardEl.innerHTML = `
+                        <div class="badge-check"><i class="fa-solid fa-check"></i></div>
+                        <div class="card-top-row">
+                            <img src="${u.img}" class="profile-img">
+                            <div class="user-meta">
+                                <h4>${u.name}</h4>
+                                <div class="user-status-row"><span class="status-dot-green"></span> online</div>
+                                <div class="user-rating-row">★ ${u.rating}</div>
+                            </div>
+                        </div>
+                        <div class="card-region"><span>${u.countryFlag}</span> ${u.countryName}</div>
+                        <div class="card-details"><p>MUDA WA CHAT : ${u.time}</p><p>ANACHOTAKA : ${u.wants}</p></div>
+                        <hr class="card-divider">
+                        <div class="card-footer">
+                            <button class="btn-chat" onclick="startLiveChat(${u.id})">
+                                <i class="fa-solid fa-comment-dots"></i> ANZA CHAT
+                            </button>
+                            <div class="earnings-box">
+                                <div class="earnings-tzs">TZS ${u.tzs}</div>
+                                <span class="earnings-usd">Max Payout</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+        }, 10000);
+
+        let chatState = {
+            currentUserId: null,
+            turnCount: 0,
+            targetUserPayout: 0,
+            allocatedSoFar: 0,
+            chatFinished: false,
+            awaitingResponse: false
+        };
+
+        function startLiveChat(userId) {
+            let u = allUsers.find(item => item.id === userId);
+            if (!u) return;
+
+            chatState.currentUserId = userId;
+            chatState.turnCount = 0;
+            chatState.targetUserPayout = u.tzsNum;
+            chatState.allocatedSoFar = 0;
+            chatState.chatFinished = false;
+            chatState.awaitingResponse = false;
+
+            document.getElementById('chatHeaderName').textContent = u.name;
+            const statusEl = document.getElementById('chatHeaderStatus');
+            
+            statusEl.textContent = "typing...";
+            statusEl.style.color = "#0066ff";
+
+            const container = document.getElementById('chatMessagesContainer');
+            container.innerHTML = `
+                <div class="chat-info-banner">
+                    💬 Unachati na ${u.name} (${u.countryName}) kwa muda wa ${u.time}. Mada: ${u.wants}
+                </div>
+            `;
+            document.getElementById('liveChatOverlay').classList.add('active');
+
+            setTimeout(() => {
+                statusEl.textContent = "online";
+                statusEl.style.color = "#10b981";
+
+                const foreignMsg = document.createElement('div');
+                foreignMsg.className = 'chat-msg foreign';
+                foreignMsg.textContent = u.greeting; 
+                container.appendChild(foreignMsg);
+                container.scrollTop = container.scrollHeight;
+            }, 2000);
+        }
+
+        function closeLiveChat() {
+            document.getElementById('liveChatOverlay').classList.remove('active');
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') sendUserMessage();
+        }
+
+        function sendUserMessage() {
+            if (chatState.chatFinished || chatState.awaitingResponse) return;
+
+            const input = document.getElementById('userMessageInput');
+            const val = input.value.trim();
+            if (!val) return;
+
+            const container = document.getElementById('chatMessagesContainer');
+            
+            const userMsg = document.createElement('div');
+            userMsg.className = 'chat-msg user';
+            userMsg.textContent = val;
+            container.appendChild(userMsg);
+            input.value = "";
+            container.scrollTop = container.scrollHeight;
+
+            chatState.turnCount++;
+
+            if (chatState.turnCount >= 6) {
+                chatState.chatFinished = true;
+                
+                let calculatedPay = chatState.targetUserPayout - chatState.allocatedSoFar;
+                if (calculatedPay < 500) calculatedPay = 500;
+                chatState.allocatedSoFar += calculatedPay;
+                userTotalBalance += calculatedPay;
+                updateBalanceDisplay();
+
+                setTimeout(() => {
+                    const statusEl = document.getElementById('chatHeaderStatus');
+                    statusEl.textContent = "typing...";
+                    statusEl.style.color = "#0066ff";
+
+                    setTimeout(() => {
+                        statusEl.textContent = "online";
+                        statusEl.style.color = "#10b981";
+
+                        const activeUser = allUsers.find(item => item.id === chatState.currentUserId);
+                        const foreignMsg = document.createElement('div');
+                        foreignMsg.className = 'chat-msg foreign';
+                        foreignMsg.textContent = activeUser.farewell; 
+                        container.appendChild(foreignMsg);
+                        container.scrollTop = container.scrollHeight;
+
+                        setTimeout(openLockModal, 2000);
+                    }, 2200);
+                }, 1000);
+
+                return;
+            }
+
+            chatState.awaitingResponse = true;
+            const statusEl = document.getElementById('chatHeaderStatus');
+            statusEl.textContent = "reading...";
+            statusEl.style.color = "#0066ff";
+
+            setTimeout(() => {
+                statusEl.textContent = "typing...";
+                statusEl.style.color = "#0066ff";
+
+                setTimeout(() => {
+                    statusEl.textContent = "online";
+                    statusEl.style.color = "#10b981";
+                    chatState.awaitingResponse = false;
+
+                    let stepFraction = Math.round((chatState.targetUserPayout / 6) / 500) * 500;
+                    let calculatedPay = stepFraction;
+                    if (chatState.allocatedSoFar + calculatedPay > chatState.targetUserPayout) {
+                        calculatedPay = chatState.targetUserPayout - chatState.allocatedSoFar;
+                    }
+
+                    if (calculatedPay < 500) calculatedPay = 500;
+                    chatState.allocatedSoFar += calculatedPay;
+
+                    userTotalBalance += calculatedPay;
+                    updateBalanceDisplay();
+
+                    let activeUser = allUsers.find(item => item.id === chatState.currentUserId);
+                    const foreignMsg = document.createElement('div');
+                    foreignMsg.className = 'chat-msg foreign';
+
+                    let questionIndex = chatState.turnCount - 1;
+                    if (questionIndex < activeUser.questionsList.length) {
+                        foreignMsg.textContent = activeUser.questionsList[questionIndex];
+                    }
+
+                    container.appendChild(foreignMsg);
+                    container.scrollTop = container.scrollHeight;
+
+                }, 2500);
+
+            }, 2500);
+        }
+
+        function showLivePopup() {
+            const popup = document.getElementById('liveWithdrawPopup');
+            const nameEl = document.getElementById('lwName');
+            const amountEl = document.getElementById('lwAmount');
+            
+            let randomTesty = regionalTestimonies[Math.floor(Math.random() * regionalTestimonies.length)];
+            nameEl.textContent = randomTesty.name + " (" + randomTesty.region + ")";
+            amountEl.textContent = randomTesty.amount;
+            
+            popup.classList.add('show');
+            setTimeout(() => {
+                popup.classList.remove('show');
+            }, 4000);
+        }
+        setInterval(showLivePopup, 9000);
+
+        function openLockModal() { document.getElementById('lockModal').classList.add('active'); }
+        function closeLockModal() { document.getElementById('lockModal').classList.remove('active'); closeLiveChat(); }
+        function openWithdrawModal() { document.getElementById('withdrawModal').classList.add('active'); }
+        function closeWithdrawModal() { document.getElementById('withdrawModal').classList.remove('active'); }
+        function openSupportModal() { document.getElementById('supportModal').classList.add('active'); }
+        function closeSupportModal() { document.getElementById('supportModal').classList.remove('active'); }
+    </script>
+</body>
+</html>
